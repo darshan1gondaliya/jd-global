@@ -1,0 +1,74 @@
+import { PageRoute } from './data/companyData';
+import { DEFAULT_OG_IMAGE, SITE_ORIGIN } from './photos';
+
+export const VALID_PAGES: PageRoute[] = ['home', 'services', 'projects', 'about', 'contact'];
+
+export function pageFromPath(pathname: string): PageRoute {
+  const segment = pathname.replace(/^\/+|\/+$/g, '').split('/')[0]?.toLowerCase() ?? '';
+  if (VALID_PAGES.includes(segment as PageRoute)) {
+    return segment as PageRoute;
+  }
+  return 'home';
+}
+
+export function pathFromPage(page: PageRoute): string {
+  return page === 'home' ? '/' : `/${page}`;
+}
+
+export interface PageMeta {
+  title: string;
+  description: string;
+  keywords: string;
+  image: string;
+  path: string;
+}
+
+const sharedKeywords =
+  'JD Global Green Energy, Solar EPC Rajkot, IPP Gujarat, solar O&M, BESS, wind hybrid, rooftop solar, jdglobalgreen.com';
+
+export const PAGE_META: Record<PageRoute, PageMeta> = {
+  home: {
+    title: 'JD Global Green Energy Private Limited | Solar EPC, IPP, O&M, BESS & Hybrid',
+    description:
+      'Powering a Greener Tomorrow. JD Global Green Energy Private Limited designs, builds, owns, and maintains solar, wind, hybrid, and battery storage plants from Rajkot, Gujarat.',
+    keywords: sharedKeywords,
+    image: DEFAULT_OG_IMAGE,
+    path: '/',
+  },
+  services: {
+    title: 'Solar EPC, IPP, O&M, BESS & Wind Hybrid Services | JD Global Green Energy',
+    description:
+      'Turnkey Solar EPC, independent power generation, plant O&M, battery energy storage, and wind-solar hybrid projects engineered in Rajkot for industries across India.',
+    keywords: 'Solar EPC, IPP power purchase, solar O&M, BESS storage, wind hybrid, rooftop solar Gujarat',
+    image: `${SITE_ORIGIN}/photos/solar-farm.jpg`,
+    path: '/services',
+  },
+  projects: {
+    title: 'Solar, Wind & Storage Projects | JD Global Green Energy',
+    description:
+      'Utility solar parks, industrial rooftops, Kutch wind-solar hybrid feeders, BESS, IPP, and O&M portfolios delivered by JD Global Green Energy Private Limited.',
+    keywords: 'solar park Gujarat, rooftop solar Rajkot, wind solar hybrid Kutch, BESS project, solar O&M portfolio',
+    image: `${SITE_ORIGIN}/photos/aerial-solar.jpg`,
+    path: '/projects',
+  },
+  about: {
+    title: 'About JD Global Green Energy Private Limited | Rajkot, Gujarat',
+    description:
+      'Meet JD GLOBAL GREEN ENERGY PRIVATE LIMITED, led by Director D. B. Desani from Rajkot, Gujarat.',
+    keywords: 'JD Global Green Energy about, D. B. Desani, Rajkot renewable company',
+    image: `${SITE_ORIGIN}/photos/engineers.jpg`,
+    path: '/about',
+  },
+  contact: {
+    title: 'Contact & Free Quote | JD Global Green Energy, Rajkot',
+    description:
+      'Request a solar, wind, hybrid, or BESS proposal. Call +91 8320397049 or email info@jdglobalgreen.com. Galaxy Industrial Estate, Rajkot, Gujarat 360004.',
+    keywords: 'solar quote Rajkot, JD Global Green Energy contact, info@jdglobalgreen.com',
+    image: `${SITE_ORIGIN}/photos/rooftop-sunset.jpg`,
+    path: '/contact',
+  },
+};
+
+export function canonicalUrl(page: PageRoute): string {
+  return `${SITE_ORIGIN}${PAGE_META[page].path === '/' ? '' : PAGE_META[page].path}`;
+}

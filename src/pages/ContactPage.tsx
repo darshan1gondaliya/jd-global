@@ -1,0 +1,431 @@
+import React, { useEffect, useState } from 'react';
+import { Check, CheckCircle2, Copy, Mail, MapPin, Phone, Send } from 'lucide-react';
+import { COMPANY_INFO, SERVICES_DATA, phoneHref, whatsappHref } from '../data/companyData';
+import { WhatsAppIcon } from '../components/WhatsAppIcon';
+import { PageHero } from '../components/PageHero';
+import { PHOTOS } from '../photos';
+
+interface ContactPageProps {
+  prefillNote?: string;
+}
+
+interface FormState {
+  fullName: string;
+  company: string;
+  email: string;
+  phone: string;
+  service: string;
+  capacity: string;
+  location: string;
+  message: string;
+}
+
+interface FormErrors {
+  fullName?: string;
+  email?: string;
+  phone?: string;
+  message?: string;
+}
+
+export const ContactPage: React.FC<ContactPageProps> = ({ prefillNote = '' }) => {
+  const [form, setForm] = useState<FormState>({
+    fullName: '',
+    company: '',
+    email: '',
+    phone: '',
+    service: SERVICES_DATA[0].title,
+    capacity: '500 kWp – 2 MWp',
+    location: 'Gujarat',
+    message: prefillNote,
+  });
+
+  const [errors, setErrors] = useState<FormErrors>({});
+  const [submitted, setSubmitted] = useState(false);
+  const [copiedAddress, setCopiedAddress] = useState(false);
+
+  useEffect(() => {
+    if (prefillNote) {
+      setForm((prev) => ({ ...prev, message: prefillNote }));
+    }
+  }, [prefillNote]);
+
+  const validate = (): boolean => {
+    const nextErrors: FormErrors = {};
+    if (!form.fullName.trim() || form.fullName.trim().length < 2) {
+      nextErrors.fullName = 'Please enter your full name.';
+    }
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(form.email.trim())) {
+      nextErrors.email = 'Please enter a valid business or personal email address.';
+    }
+    const digits = form.phone.replace(/\D/g, '');
+    if (digits.length < 10 || digits.length > 15) {
+      nextErrors.phone = 'Please enter a valid 10-to-15 digit phone number.';
+    }
+    if (!form.message.trim() || form.message.trim().length < 10) {
+      nextErrors.message = 'Please provide brief project details or site location.';
+    }
+    setErrors(nextErrors);
+    return Object.keys(nextErrors).length === 0;
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!validate()) return;
+    setSubmitted(true);
+  };
+
+  const handleCopyAddress = async () => {
+    try {
+      await navigator.clipboard.writeText(COMPANY_INFO.address);
+      setCopiedAddress(true);
+      setTimeout(() => setCopiedAddress(false), 2500);
+    } catch {
+      setCopiedAddress(false);
+    }
+  };
+
+  const buildMailtoHref = () => {
+    const subject = encodeURIComponent(
+      `Project Inquiry: ${form.service} (${form.capacity}) - ${form.company || form.fullName}`
+    );
+    const body = encodeURIComponent(
+      [
+        `Name: ${form.fullName}`,
+        `Organization: ${form.company || 'N/A'}`,
+        `Phone: ${form.phone}`,
+        `Email: ${form.email}`,
+        `Service Vertical: ${form.service}`,
+        `Estimated Capacity: ${form.capacity}`,
+        `Site Location: ${form.location}`,
+        '',
+        'Project Details:',
+        form.message,
+      ].join('\n')
+    );
+    return `mailto:${COMPANY_INFO.emails.general}?subject=${subject}&body=${body}`;
+  };
+
+  return (
+    <div className="bg-[#eef8e6] min-h-screen">
+      <PageHero
+        eyebrow="Engineering & Commercial Desk"
+        title="Request a project proposal or site feasibility survey"
+        lede="Connect directly with our Rajkot engineering team for Solar EPC proposals, IPP Open Access tariffs, BESS sizing, or O&M fleet audits."
+        image={PHOTOS.rooftop}
+        imageAlt="Industrial rooftop solar installation"
+      />
+
+      {/* Main Content */}
+      <section className="py-12 lg:py-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          {/* Left: Direct Channels & HQ Card */}
+          <div className="lg:col-span-5 space-y-6">
+            <div className="bg-white border border-slate-200 rounded-xl p-6 sm:p-8 space-y-6">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wider text-emerald-700">
+                  Direct Contact
+                </p>
+                <h2 className="mt-1 text-xl font-bold text-slate-900">
+                  {COMPANY_INFO.legalName}
+                </h2>
+                <p className="mt-1 text-sm text-slate-600">
+                  Director: {COMPANY_INFO.director.name}
+                </p>
+              </div>
+
+              <div className="space-y-4 pt-2 border-t border-slate-200">
+                <div className="flex items-start gap-3.5">
+                  <Phone className="w-5 h-5 text-[#0B3B78] shrink-0 mt-0.5" />
+                  <div className="space-y-1">
+                    <p className="text-xs font-semibold text-slate-500">Phone Lines</p>
+                    <div className="flex flex-col gap-1 font-mono tabular-nums text-sm font-semibold">
+                      {COMPANY_INFO.phones.map((phone) => (
+                        <a
+                          key={phone}
+                          href={phoneHref(phone)}
+                          className="text-slate-900 hover:text-[#0B3B78] transition-colors"
+                        >
+                          {phone}
+                        </a>
+                      ))}
+                    </div>
+                    <a
+                      href={whatsappHref()}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-2 inline-flex items-center gap-2 rounded-full bg-[#25D366] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#1ebe5d]"
+                    >
+                      <WhatsAppIcon className="w-4 h-4" />
+                      WhatsApp {COMPANY_INFO.whatsapp}
+                    </a>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3.5">
+                  <Mail className="w-5 h-5 text-[#0B3B78] shrink-0 mt-0.5" />
+                  <div className="space-y-1 text-sm">
+                    <p className="text-xs font-semibold text-slate-500">Official Email Desks</p>
+                    <div className="flex flex-col gap-1">
+                      <a
+                        href={`mailto:${COMPANY_INFO.emails.general}`}
+                        className="font-semibold text-slate-900 hover:text-[#0B3B78] transition-colors"
+                      >
+                        {COMPANY_INFO.emails.general}{' '}
+                        <span className="font-normal text-xs text-slate-500">(EPC &amp; General)</span>
+                      </a>
+                      <a
+                        href={`mailto:${COMPANY_INFO.emails.operations}`}
+                        className="font-semibold text-slate-900 hover:text-[#0B3B78] transition-colors"
+                      >
+                        {COMPANY_INFO.emails.operations}{' '}
+                        <span className="font-normal text-xs text-slate-500">(O&amp;M Support)</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3.5">
+                  <MapPin className="w-5 h-5 text-[#0B3B78] shrink-0 mt-0.5" />
+                  <div className="space-y-2">
+                    <p className="text-xs font-semibold text-slate-500">Registered Office</p>
+                    <p className="text-sm text-slate-700 leading-relaxed">
+                      {COMPANY_INFO.address}
+                    </p>
+                    <button
+                      type="button"
+                      onClick={handleCopyAddress}
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0B3B78] hover:text-emerald-700 cursor-pointer"
+                    >
+                      {copiedAddress ? (
+                        <>
+                          <Check className="w-3.5 h-3.5 text-emerald-600" />
+                          <span className="text-emerald-700">Address copied</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="w-3.5 h-3.5" />
+                          <span>Copy full address</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          {/* Right: Validated Quote Request Form */}
+          <div className="lg:col-span-7 bg-white border border-slate-200 rounded-xl p-6 sm:p-8 lg:p-10">
+            {submitted ? (
+              <div className="space-y-6 py-4">
+                <div className="inline-flex items-center gap-2.5 text-emerald-700">
+                  <CheckCircle2 className="w-6 h-6" />
+                  <h2 className="text-2xl font-bold text-slate-900">
+                    Proposal Request Prepared
+                  </h2>
+                </div>
+
+                <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                  Thank you, <span className="font-semibold text-slate-900">{form.fullName}</span>. Your project specification summary has been validated. Click below to dispatch it directly via your email client to{' '}
+                  <span className="font-semibold text-slate-900">{COMPANY_INFO.emails.general}</span>, or reach our engineering desk on{' '}
+                  <span className="font-mono font-semibold text-slate-900">{COMPANY_INFO.phones[0]}</span>.
+                </p>
+
+                <div className="p-5 bg-slate-50 border border-slate-200 rounded-lg space-y-2 text-sm">
+                  <p>
+                    <span className="text-slate-500">Service:</span>{' '}
+                    <span className="font-semibold text-slate-900">{form.service}</span>
+                  </p>
+                  <p>
+                    <span className="text-slate-500">Capacity:</span>{' '}
+                    <span className="font-mono font-semibold text-slate-900">{form.capacity}</span>
+                  </p>
+                  <p>
+                    <span className="text-slate-500">Location:</span>{' '}
+                    <span className="font-semibold text-slate-900">{form.location}</span>
+                  </p>
+                  <p>
+                    <span className="text-slate-500">Contact:</span>{' '}
+                    <span className="font-mono text-slate-900">{form.phone} · {form.email}</span>
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-4">
+                  <a
+                    href={buildMailtoHref()}
+                    className="inline-flex items-center gap-2 px-6 py-3 min-h-[44px] bg-[#0B3B78] hover:bg-[#082B5C] text-white text-sm font-semibold rounded-lg transition-colors"
+                  >
+                    <Send className="w-4 h-4" />
+                    <span>Send via Email Client</span>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => setSubmitted(false)}
+                    className="px-5 py-3 min-h-[44px] border border-slate-300 hover:border-slate-400 text-slate-800 text-sm font-semibold rounded-lg transition-colors cursor-pointer"
+                  >
+                    Edit Inquiry
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit} noValidate className="space-y-6">
+                <div className="space-y-1">
+                  <h2 className="text-xl sm:text-2xl font-bold text-slate-900">
+                    Project Specification Form
+                  </h2>
+                  <p className="text-sm text-slate-600">
+                    Fields marked with * are required for an engineering response.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label htmlFor="fullName" className="block text-sm font-semibold text-slate-800 mb-1.5">
+                      Full Name *
+                    </label>
+                    <input
+                      id="fullName"
+                      type="text"
+                      value={form.fullName}
+                      onChange={(e) => setForm({ ...form, fullName: e.target.value })}
+                      placeholder="e.g. Rajeshbhai Patel"
+                      className="w-full px-3.5 py-2.5 min-h-[44px] bg-white border border-slate-300 rounded-lg text-sm text-slate-900 focus:outline-none focus:border-[#0B3B78] focus:ring-2 focus:ring-[#0B3B78]/20"
+                    />
+                    {errors.fullName && (
+                      <p className="mt-1 text-xs font-medium text-red-600">{errors.fullName}</p>
+                    )}
+                  </div>
+
+                  <div>
+                    <label htmlFor="company" className="block text-sm font-semibold text-slate-800 mb-1.5">
+                      Company / Organization
+                    </label>
+                    <input
+                      id="company"
+                      type="text"
+                      value={form.company}
+                      onChange={(e) => setForm({ ...form, company: e.target.value })}
+                      placeholder="e.g. Precision Castings Pvt. Ltd."
+                      className="w-full px-3.5 py-2.5 min-h-[44px] bg-white border border-slate-300 rounded-lg text-sm text-slate-900 focus:outline-none focus:border-[#0B3B78] focus:ring-2 focus:ring-[#0B3B78]/20"
+                    />
+                  </div>
+
+                  <div>
+                    <label htmlFor="email" className="block text-sm font-semibold text-slate-800 mb-1.5">
+                      Email Address *
+                    </label>
+                    <input
+                      id="email"
+                      type="email"
+                      value={form.email}
+                      onChange={(e) => setForm({ ...form, email: e.target.value })}
+                      placeholder="name@company.com"
+                      className="w-full px-3.5 py-2.5 min-h-[44px] bg-white border border-slate-300 rounded-lg text-sm text-slate-900 focus:outline-none focus:border-[#0B3B78] focus:ring-2 focus:ring-[#0B3B78]/20"
+                    />
+                    {errors.email && (
+                      <p className="mt-1 text-xs font-medium text-red-600">{errors.email}</p>
+                    )}
+                  </div>
+
+                  <div>
+                    <label htmlFor="phone" className="block text-sm font-semibold text-slate-800 mb-1.5">
+                      Phone / WhatsApp Number *
+                    </label>
+                    <input
+                      id="phone"
+                      type="tel"
+                      value={form.phone}
+                      onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                      placeholder="+91 98XXXXXXXX"
+                      className="w-full px-3.5 py-2.5 min-h-[44px] bg-white border border-slate-300 rounded-lg text-sm text-slate-900 font-mono tabular-nums focus:outline-none focus:border-[#0B3B78] focus:ring-2 focus:ring-[#0B3B78]/20"
+                    />
+                    {errors.phone && (
+                      <p className="mt-1 text-xs font-medium text-red-600">{errors.phone}</p>
+                    )}
+                  </div>
+
+                  <div>
+                    <label htmlFor="service" className="block text-sm font-semibold text-slate-800 mb-1.5">
+                      Service Vertical
+                    </label>
+                    <select
+                      id="service"
+                      value={form.service}
+                      onChange={(e) => setForm({ ...form, service: e.target.value })}
+                      className="w-full px-3.5 py-2.5 min-h-[44px] bg-white border border-slate-300 rounded-lg text-sm text-slate-900 focus:outline-none focus:border-[#0B3B78] focus:ring-2 focus:ring-[#0B3B78]/20"
+                    >
+                      {SERVICES_DATA.map((s) => (
+                        <option key={s.id} value={s.title}>
+                          {s.title}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div>
+                    <label htmlFor="capacity" className="block text-sm font-semibold text-slate-800 mb-1.5">
+                      Estimated Plant Capacity
+                    </label>
+                    <select
+                      id="capacity"
+                      value={form.capacity}
+                      onChange={(e) => setForm({ ...form, capacity: e.target.value })}
+                      className="w-full px-3.5 py-2.5 min-h-[44px] bg-white border border-slate-300 rounded-lg text-sm text-slate-900 focus:outline-none focus:border-[#0B3B78] focus:ring-2 focus:ring-[#0B3B78]/20"
+                    >
+                      <option value="100 kWp – 500 kWp">100 kWp – 500 kWp</option>
+                      <option value="500 kWp – 2 MWp">500 kWp – 2 MWp</option>
+                      <option value="2 MWp – 10 MWp">2 MWp – 10 MWp</option>
+                      <option value="10 MWp – 50+ MWp">10 MWp – 50+ MWp</option>
+                      <option value="BESS / O&M Audit">BESS Storage / O&amp;M Portfolio</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label htmlFor="location" className="block text-sm font-semibold text-slate-800 mb-1.5">
+                    Site City / Industrial Zone &amp; State
+                  </label>
+                  <input
+                    id="location"
+                    type="text"
+                    value={form.location}
+                    onChange={(e) => setForm({ ...form, location: e.target.value })}
+                    placeholder="e.g. Shapar Veraval GIDC, Rajkot, Gujarat"
+                    className="w-full px-3.5 py-2.5 min-h-[44px] bg-white border border-slate-300 rounded-lg text-sm text-slate-900 focus:outline-none focus:border-[#0B3B78] focus:ring-2 focus:ring-[#0B3B78]/20"
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="message" className="block text-sm font-semibold text-slate-800 mb-1.5">
+                    Project Scope &amp; Sanctioned Load Details *
+                  </label>
+                  <textarea
+                    id="message"
+                    rows={4}
+                    value={form.message}
+                    onChange={(e) => setForm({ ...form, message: e.target.value })}
+                    placeholder="Share roof/land availability, sanctioned HT/LT contract demand (kVA/MVA), or O&M plant capacity..."
+                    className="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-lg text-sm text-slate-900 focus:outline-none focus:border-[#0B3B78] focus:ring-2 focus:ring-[#0B3B78]/20"
+                  />
+                  {errors.message && (
+                    <p className="mt-1 text-xs font-medium text-red-600">{errors.message}</p>
+                  )}
+                </div>
+
+                <button
+                  type="submit"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 min-h-[44px] bg-[#0B3B78] hover:bg-[#082B5C] text-white text-sm font-semibold rounded-lg transition-colors cursor-pointer"
+                >
+                  <Send className="w-4 h-4" />
+                  <span>Submit Project Inquiry</span>
+                </button>
+              </form>
+            )}
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+};

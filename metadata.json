@@ -1,0 +1,6 @@
+{
+  "name": "JD Global Green Energy Private Limited",
+  "description": "Renewable energy engineering website for JD Global Green Energy Private Limited (jdglobalgreen.com) covering Solar EPC, IPP, O&M, BESS, and Wind & Hybrid Projects.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

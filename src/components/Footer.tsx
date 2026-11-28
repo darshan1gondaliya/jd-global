@@ -1,0 +1,149 @@
+import React from 'react';
+import { COMPANY_INFO, PageRoute, phoneHref, whatsappHref } from '../data/companyData';
+import { WhatsAppIcon } from './WhatsAppIcon';
+import { pathFromPage } from '../routes';
+
+interface FooterProps {
+  onNavigate: (page: PageRoute) => void;
+  onOpenLegal: (tab: 'privacy' | 'terms') => void;
+}
+
+export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenLegal }) => {
+  return (
+    <footer className="bg-[#0b2a6b] text-[#e7eefb] border-t-[6px] border-[#2ea21f]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
+          {/* Brand & Registered HQ */}
+          <div className="lg:col-span-5 space-y-4">
+            <div className="inline-flex items-center gap-3 bg-white px-3.5 py-2 rounded-2xl">
+              <img src="/photos/logo-mark.png" alt="JD Global Green Energy logo" className="h-12 w-12 object-contain" />
+            </div>
+            <p className="text-sm font-semibold text-white tracking-wide">
+              {COMPANY_INFO.legalName}
+            </p>
+            <p className="text-sm text-[#d5e0f5] leading-relaxed max-w-md">
+              {COMPANY_INFO.footerMotto}. Engineering utility-scale and commercial renewable power plants across Solar EPC, IPP, O&amp;M, BESS, and Wind &amp; Hybrid projects.
+            </p>
+            <div className="pt-1 text-sm text-[#d5e0f5] space-y-1">
+              <p className="text-[#7ac943] font-semibold uppercase tracking-wider text-xs">Registered Office</p>
+              <p className="text-white">{COMPANY_INFO.address}</p>
+            </div>
+          </div>
+
+          {/* Navigation */}
+          <div className="lg:col-span-3 space-y-4">
+            <h3 className="text-sm font-bold uppercase tracking-wider text-[#7ac943]">Company</h3>
+            <ul className="space-y-2.5 text-sm">
+              {(
+                [
+                  { id: 'home', label: 'Home' },
+                  { id: 'services', label: 'Services & EPC' },
+                  { id: 'projects', label: 'Projects Portfolio' },
+                  { id: 'about', label: 'About & Credentials' },
+                  { id: 'contact', label: 'Contact & Quote' },
+                ] as { id: PageRoute; label: string }[]
+              ).map((link) => (
+                <li key={link.id}>
+                  <a
+                    href={pathFromPage(link.id)}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate(link.id);
+                    }}
+                    className="text-white hover:text-[#f7931e] transition-colors"
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Direct Contact */}
+          <div className="lg:col-span-4 space-y-4">
+            <h3 className="text-sm font-bold uppercase tracking-wider text-[#7ac943]">Direct Desk</h3>
+            <div className="space-y-2.5 text-sm">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#f7931e]">Leadership</p>
+                <p className="text-white font-medium">
+                  {COMPANY_INFO.director.name} ({COMPANY_INFO.director.title})
+                </p>
+              </div>
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#f7931e]">Phone</p>
+                <div className="flex flex-col gap-1 tabular-nums">
+                  {COMPANY_INFO.phones.map((phone) => (
+                    <a
+                      key={phone}
+                      href={phoneHref(phone)}
+                      className="text-white hover:text-[#7ac943] transition-colors"
+                    >
+                      {phone}
+                    </a>
+                  ))}
+                </div>
+                <a
+                  href={whatsappHref()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-1 inline-flex items-center gap-1.5 font-semibold text-[#25D366] hover:text-white"
+                >
+                  <WhatsAppIcon className="w-4 h-4" />
+                  Chat on WhatsApp
+                </a>
+              </div>
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#f7931e]">Email</p>
+                <div className="flex flex-col gap-1">
+                  <a
+                    href={`mailto:${COMPANY_INFO.emails.general}`}
+                    className="text-white hover:text-[#7ac943] transition-colors"
+                  >
+                    {COMPANY_INFO.emails.general}
+                  </a>
+                  <a
+                    href={`mailto:${COMPANY_INFO.emails.operations}`}
+                    className="text-white hover:text-[#7ac943] transition-colors"
+                  >
+                    {COMPANY_INFO.emails.operations}
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div className="mt-12 pt-8 border-t border-white/15 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#d5e0f5]">
+          <p>
+            © {new Date().getFullYear()} {COMPANY_INFO.legalName}. All rights reserved.
+          </p>
+          <div className="flex items-center gap-6">
+            <button
+              type="button"
+              onClick={() => onOpenLegal('privacy')}
+              className="text-white hover:text-[#f7931e] transition-colors cursor-pointer"
+            >
+              Privacy Policy
+            </button>
+            <button
+              type="button"
+              onClick={() => onOpenLegal('terms')}
+              className="text-white hover:text-[#f7931e] transition-colors cursor-pointer"
+            >
+              Terms &amp; Compliance
+            </button>
+            <a
+              href="https://www.jdglobalgreen.com"
+              target="_blank"
+              rel="noreferrer"
+              className="text-white hover:text-[#f7931e] transition-colors"
+            >
+              {COMPANY_INFO.website}
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+};
