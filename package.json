@@ -6,7 +6,10 @@
   "scripts": {
     "dev": "tsx server.ts",
     "dev:spa": "vite --port=3000 --host=0.0.0.0",
-    "build": "vite build && node scripts/generate-seo-files.mjs",
+    "build": "npm run build:client && npm run build:server && npm run prerender && node scripts/generate-seo-files.mjs",
+    "build:client": "vite build",
+    "build:server": "vite build --ssr src/entry-server.tsx --outDir dist-ssr",
+    "prerender": "node scripts/prerender.mjs",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit"
