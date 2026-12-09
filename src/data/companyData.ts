@@ -41,8 +41,8 @@ export const COMPANY_INFO = {
     name: 'D. B. Desani',
     title: 'Director',
   },
-  phones: ['+91 8320397049', '+91 9687070881'],
-  whatsapp: '+91 8320397049',
+  phones: ['+91 9662311964', '+91 9687070881'],
+  whatsapp: '+91 9662311964',
   emails: {
     general: 'info@jdglobalgreen.com',
     operations: 'om@jdglobalgreen.com',

@@ -62,7 +62,7 @@ export const PAGE_META: Record<PageRoute, PageMeta> = {
   contact: {
     title: 'Contact & Free Quote | JD Global Green Energy, Rajkot',
     description:
-      'Request a solar, wind, hybrid, or BESS proposal. Call +91 8320397049 or email info@jdglobalgreen.com. Galaxy Industrial Estate, Rajkot, Gujarat 360004.',
+      'Request a solar, wind, hybrid, or BESS proposal. Call +91 9662311964 or email info@jdglobalgreen.com. Galaxy Industrial Estate, Rajkot, Gujarat 360004.',
     keywords: 'solar quote Rajkot, JD Global Green Energy contact, info@jdglobalgreen.com',
     image: `${SITE_ORIGIN}/photos/rooftop-sunset.jpg`,
     path: '/contact',
