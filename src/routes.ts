@@ -54,15 +54,15 @@ export const PAGE_META: Record<PageRoute, PageMeta> = {
   about: {
     title: 'About JD Global Green Energy Private Limited | Rajkot, Gujarat',
     description:
-      'Meet JD GLOBAL GREEN ENERGY PRIVATE LIMITED, led by Director D. B. Desani from Rajkot, Gujarat.',
-    keywords: 'JD Global Green Energy about, D. B. Desani, Rajkot renewable company',
+      'Meet JD GLOBAL GREEN ENERGY PRIVATE LIMITED, led by Director Dharmesh Desani from Kothariya, Rajkot, Gujarat.',
+    keywords: 'JD Global Green Energy about, Dharmesh Desani, Rajkot renewable company, GSTIN 24AAHCJ7387H1Z6',
     image: `${SITE_ORIGIN}/photos/engineers.jpg`,
     path: '/about',
   },
   contact: {
     title: 'Contact & Free Quote | JD Global Green Energy, Rajkot',
     description:
-      'Request a solar, wind, hybrid, or BESS proposal. Call +91 9662311964 or email info@jdglobalgreen.com. Galaxy Industrial Estate, Rajkot, Gujarat 360004.',
+      'Request a solar, wind, hybrid, or BESS proposal. Call +91 9662311964 or email info@jdglobalgreen.com. Galaxy Industrial Area, Kothariya, Rajkot, Gujarat 360022.',
     keywords: 'solar quote Rajkot, JD Global Green Energy contact, info@jdglobalgreen.com',
     image: `${SITE_ORIGIN}/photos/rooftop-sunset.jpg`,
     path: '/contact',

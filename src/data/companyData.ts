@@ -31,6 +31,12 @@ export interface ProjectCase {
   impactOutcome: string;
 }
 
+export interface CompanyContact {
+  name: string;
+  role: string;
+  phone: string;
+}
+
 export const COMPANY_INFO = {
   legalName: 'JD GLOBAL GREEN ENERGY PRIVATE LIMITED',
   shortName: 'JD Global Green',
@@ -38,18 +44,38 @@ export const COMPANY_INFO = {
   subTagline: 'Clean Energy for a Sustainable Future',
   footerMotto: 'Innovative Energy Solutions for a Sustainable Future',
   director: {
-    name: 'D. B. Desani',
+    name: 'Dharmesh Desani',
     title: 'Director',
   },
-  phones: ['+91 9662311964', '+91 9687070881'],
+  contacts: [
+    { name: 'Jitendra Gondaliya', role: 'Mobile', phone: '+91 9662311964' },
+    { name: 'Dharmesh Desani', role: 'Mobile', phone: '+91 8320397049' },
+    { name: 'Office', role: 'Office', phone: '+91 9687070881' },
+  ] satisfies CompanyContact[],
+  phones: ['+91 9662311964', '+91 8320397049', '+91 9687070881'],
   whatsapp: '+91 9662311964',
   emails: {
     general: 'info@jdglobalgreen.com',
     operations: 'om@jdglobalgreen.com',
   },
   website: 'www.jdglobalgreen.com',
-  address: 'Galaxy Industrial Estate, Shed No. 1, Plot/Survey No. 211, Rajkot, Gujarat – 360004',
-  shortLocation: 'Rajkot, Gujarat',
+  registration: {
+    cin: 'U95210GJ2026PTC187174',
+    gstin: '24AAHCJ7387H1Z6',
+    pan: 'AAHCJ7387H',
+  },
+  address:
+    'Plot No. 246, 247 and 248, RS No. 211/P1 and P2, Galaxy Industrial Area, Near Railway Crossing, Kothariya, Rajkot, Gujarat – 360022',
+  addressParts: {
+    street:
+      'Plot No. 246, 247 and 248, RS No. 211/P1 and P2, Galaxy Industrial Area, Near Railway Crossing, Kothariya',
+    city: 'Rajkot',
+    region: 'Gujarat',
+    postalCode: '360022',
+    country: 'India',
+  },
+  shortLocation: 'Kothariya, Rajkot',
+  addressBar: 'Galaxy Industrial Area, Kothariya, Rajkot – 360022',
   pillars: [
     {
       title: 'Reliable Solutions',

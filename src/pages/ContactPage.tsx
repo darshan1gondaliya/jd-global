@@ -131,6 +131,8 @@ export const ContactPage: React.FC<ContactPageProps> = ({ prefillNote = '' }) =>
                 </h2>
                 <p className="mt-1 text-sm text-slate-600">
                   Director: {COMPANY_INFO.director.name}
+                  <span className="text-slate-400"> · </span>
+                  GSTIN {COMPANY_INFO.registration.gstin}
                 </p>
               </div>
 
@@ -139,14 +141,15 @@ export const ContactPage: React.FC<ContactPageProps> = ({ prefillNote = '' }) =>
                   <Phone className="w-5 h-5 text-[#0B3B78] shrink-0 mt-0.5" />
                   <div className="space-y-1">
                     <p className="text-xs font-semibold text-slate-500">Phone Lines</p>
-                    <div className="flex flex-col gap-1 font-mono tabular-nums text-sm font-semibold">
-                      {COMPANY_INFO.phones.map((phone) => (
+                    <div className="flex flex-col gap-1 text-sm font-semibold">
+                      {COMPANY_INFO.contacts.map((contact) => (
                         <a
-                          key={phone}
-                          href={phoneHref(phone)}
+                          key={contact.phone}
+                          href={phoneHref(contact.phone)}
                           className="text-slate-900 hover:text-[#0B3B78] transition-colors"
                         >
-                          {phone}
+                          <span className="font-sans font-medium text-slate-600">{contact.name}</span>{' '}
+                          <span className="font-mono tabular-nums">{contact.phone}</span>
                         </a>
                       ))}
                     </div>

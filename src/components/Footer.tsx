@@ -64,21 +64,16 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenLegal }) => {
             <h3 className="text-sm font-bold uppercase tracking-wider text-[#7ac943]">Direct Desk</h3>
             <div className="space-y-2.5 text-sm">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#f7931e]">Leadership</p>
-                <p className="text-white font-medium">
-                  {COMPANY_INFO.director.name} ({COMPANY_INFO.director.title})
-                </p>
-              </div>
-              <div>
                 <p className="text-xs font-semibold uppercase tracking-wider text-[#f7931e]">Phone</p>
-                <div className="flex flex-col gap-1 tabular-nums">
-                  {COMPANY_INFO.phones.map((phone) => (
+                <div className="flex flex-col gap-1.5">
+                  {COMPANY_INFO.contacts.map((contact) => (
                     <a
-                      key={phone}
-                      href={phoneHref(phone)}
+                      key={contact.phone}
+                      href={phoneHref(contact.phone)}
                       className="text-white hover:text-[#7ac943] transition-colors"
                     >
-                      {phone}
+                      <span className="text-[#d5e0f5]">{contact.name}</span>{' '}
+                      <span className="tabular-nums">{contact.phone}</span>
                     </a>
                   ))}
                 </div>

@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { ArrowRight, CheckCircle2, Download, Mail, MapPin, Phone } from 'lucide-react';
 import { COMPANY_INFO, PageRoute } from '../data/companyData';
-import { BrandMarkSVG } from '../components/BrandLogo';
 import { PageHero } from '../components/PageHero';
 import { PHOTOS } from '../photos';
 
@@ -20,12 +19,14 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, onRequestQuote
       `FN:${COMPANY_INFO.director.name}`,
       `ORG:${COMPANY_INFO.legalName}`,
       `TITLE:${COMPANY_INFO.director.title}`,
-      `TEL;TYPE=WORK,VOICE:${COMPANY_INFO.phones[0].replace(/\s+/g, '')}`,
-      `TEL;TYPE=CELL,VOICE:${COMPANY_INFO.phones[1].replace(/\s+/g, '')}`,
+      ...COMPANY_INFO.contacts.map(
+        (contact) => `TEL;TYPE=${contact.role === 'Office' ? 'WORK' : 'CELL'}:${contact.phone.replace(/\s+/g, '')}`
+      ),
       `EMAIL;TYPE=WORK:${COMPANY_INFO.emails.general}`,
       `EMAIL;TYPE=WORK:${COMPANY_INFO.emails.operations}`,
       `URL:https://${COMPANY_INFO.website}`,
-      `ADR;TYPE=WORK:;;Galaxy Industrial Estate, Shed No. 1, Plot/Survey No. 211;Rajkot;Gujarat;360004;India`,
+      `ADR;TYPE=WORK:;;${COMPANY_INFO.addressParts.street};${COMPANY_INFO.addressParts.city};${COMPANY_INFO.addressParts.region};${COMPANY_INFO.addressParts.postalCode};${COMPANY_INFO.addressParts.country}`,
+      `NOTE:CIN ${COMPANY_INFO.registration.cin}; GSTIN ${COMPANY_INFO.registration.gstin}; PAN ${COMPANY_INFO.registration.pan}`,
       'END:VCARD',
     ].join('\n');
 
@@ -33,7 +34,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, onRequestQuote
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = 'DB_Desani_JD_Global_Green_Energy.vcf';
+    link.download = 'JD_Global_Green_Energy.vcf';
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -57,7 +58,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, onRequestQuote
 
           <div className="lg:col-span-4 flex lg:justify-end">
             <div className="bg-slate-50 border border-slate-200 rounded-xl p-6 flex items-center gap-4 w-full sm:w-auto">
-              <BrandMarkSVG className="w-16 h-16 shrink-0" />
+              <img src={PHOTOS.logo} alt="" width={64} height={64} className="w-16 h-16 shrink-0 object-contain" />
               <div>
                 <p className="text-sm font-bold text-slate-900">{COMPANY_INFO.tagline}</p>
                 <p className="text-xs text-slate-600 mt-0.5">{COMPANY_INFO.subTagline}</p>
@@ -91,10 +92,15 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, onRequestQuote
             </div>
 
             <div className="space-y-3 pt-4 border-t border-slate-200 text-sm">
-              <div className="flex items-center gap-3 text-slate-700">
-                <Phone className="w-4 h-4 text-[#0B3B78] shrink-0" />
-                <span className="font-mono tabular-nums">
-                  {COMPANY_INFO.phones.join('  |  ')}
+              <div className="flex items-start gap-3 text-slate-700">
+                <Phone className="w-4 h-4 text-[#0B3B78] shrink-0 mt-1" />
+                <span className="space-y-1">
+                  {COMPANY_INFO.contacts.map((contact) => (
+                    <span key={contact.phone} className="block">
+                      <span className="text-slate-500">{contact.name}</span>{' '}
+                      <span className="font-mono tabular-nums">{contact.phone}</span>
+                    </span>
+                  ))}
                 </span>
               </div>
               <div className="flex items-center gap-3 text-slate-700">
@@ -198,6 +204,18 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, onRequestQuote
                 <span className="font-medium text-slate-500">Registered Address</span>
                 <span className="sm:col-span-2 text-slate-800">{COMPANY_INFO.address}</span>
               </div>
+              <div className="grid grid-cols-1 sm:grid-cols-3 px-6 py-4 text-sm gap-2">
+                <span className="font-medium text-slate-500">CIN</span>
+                <span className="sm:col-span-2 font-mono text-slate-900">{COMPANY_INFO.registration.cin}</span>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-3 px-6 py-4 text-sm gap-2">
+                <span className="font-medium text-slate-500">GSTIN</span>
+                <span className="sm:col-span-2 font-mono text-slate-900">{COMPANY_INFO.registration.gstin}</span>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-3 px-6 py-4 text-sm gap-2">
+                <span className="font-medium text-slate-500">PAN</span>
+                <span className="sm:col-span-2 font-mono text-slate-900">{COMPANY_INFO.registration.pan}</span>
+              </div>
             </div>
           </div>
         </div>
@@ -217,8 +235,8 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, onRequestQuote
                 </h2>
               </div>
               <a
-                href="/assets/aistudio/JD_Global_Green_Energy_Branding_Suite_7b37b719.png"
-                download="JD_Global_Green_Energy_Branding_Suite.png"
+                href="/photos/company-profile.jpg"
+                download="JD_Global_Green_Energy_Company_Profile.jpg"
                 className="inline-flex items-center gap-2 px-4 py-2 min-h-[40px] bg-slate-100 hover:bg-slate-200 text-slate-900 text-xs font-semibold rounded-lg transition-colors self-start sm:self-auto"
               >
                 <Download className="w-4 h-4" />
@@ -229,8 +247,8 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, onRequestQuote
             {!imgError ? (
               <div className="border border-slate-200 rounded-xl overflow-hidden bg-slate-50">
                 <img
-                  src="/assets/aistudio/JD_Global_Green_Energy_Branding_Suite_7b37b719.png"
-                  alt="JD Global Green Energy Private Limited Official Branding Suite including Logo, Visiting Card, Letterhead, Company Profile Cover, and Corporate Details"
+                  src="/photos/company-profile.jpg"
+                  alt="JD Global Green Energy Private Limited company profile with logo, CIN, GSTIN, PAN, registered address, and phone numbers"
                   referrerPolicy="no-referrer"
                   onError={() => setImgError(true)}
                   className="w-full h-auto object-contain"
@@ -238,7 +256,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, onRequestQuote
               </div>
             ) : (
               <div className="p-8 bg-slate-50 border border-slate-200 rounded-xl flex items-center gap-4">
-                <BrandMarkSVG className="w-12 h-12 shrink-0" />
+                <img src={PHOTOS.logo} alt="" width={48} height={48} className="w-12 h-12 shrink-0 object-contain" />
                 <div>
                   <p className="font-semibold text-slate-900">{COMPANY_INFO.legalName}</p>
                   <p className="text-sm text-slate-600">{COMPANY_INFO.tagline}</p>

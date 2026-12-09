@@ -314,7 +314,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               Single-point accountability from survey to synchronization
             </h2>
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-              Every project executed by {COMPANY_INFO.legalName} follows a 5-stage engineering gate led from our Rajkot headquarters under Director {COMPANY_INFO.director.name}.
+              Every project executed by {COMPANY_INFO.legalName} follows a 5-stage engineering gate led from our Kothariya, Rajkot headquarters under Director {COMPANY_INFO.director.name}.
             </p>
 
             <div className="pt-2 space-y-3">

@@ -30,7 +30,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
     <div className="sticky top-0 z-40">
     <div className="bg-[#0b2a6b] text-[#dbe6ff] text-xs">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
-        <span>{COMPANY_INFO.address}</span>
+        <span>{COMPANY_INFO.addressBar}</span>
         <span className="inline-flex flex-wrap items-center gap-x-3 gap-y-1">
           <a href={phoneHref(COMPANY_INFO.phones[0])} className="hover:text-white underline-offset-2 hover:underline">
             {COMPANY_INFO.phones[0]}
