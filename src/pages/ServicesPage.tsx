@@ -26,7 +26,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
         title="End-to-end renewable power verticals"
         lede="JD Global Green Energy Private Limited delivers utility-scale and commercial-industrial execution across Solar EPC, IPP Power Generation, O&M, BESS Storage, and Wind & Hybrid projects."
         image={PHOTOS.solarFarm}
-        imageAlt="Utility-scale solar farm"
+        imageAlt="Utility-scale solar farm engineered by JD Global Green Energy in Gujarat"
       />
       <section className="bg-white border-b border-[#e1ecd8] py-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">

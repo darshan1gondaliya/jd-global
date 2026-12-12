@@ -34,7 +34,9 @@ for (const route of routes) {
     .replaceAll("__DESCRIPTION__", escapeHtml(rendered.description))
     .replaceAll("__KEYWORDS__", escapeHtml(rendered.keywords))
     .replaceAll("__CANONICAL__", escapeHtml(rendered.canonical))
-    .replaceAll("__IMAGE__", escapeHtml(rendered.image));
+    .replaceAll("__IMAGE__", escapeHtml(rendered.image))
+    .replaceAll("__IMAGE_ALT__", escapeHtml(rendered.imageAlt))
+    .replace("__WEBPAGE_LD__", rendered.webpageLd);
 
   const target =
     route === "/"

@@ -1,5 +1,5 @@
 import { PageRoute } from './data/companyData';
-import { DEFAULT_OG_IMAGE, SITE_ORIGIN } from './photos';
+import { DEFAULT_OG_IMAGE, DEFAULT_OG_IMAGE_ALT, SITE_ORIGIN } from './photos';
 
 export const VALID_PAGES: PageRoute[] = ['home', 'services', 'projects', 'about', 'contact'];
 
@@ -20,6 +20,7 @@ export interface PageMeta {
   description: string;
   keywords: string;
   image: string;
+  imageAlt: string;
   path: string;
 }
 
@@ -33,6 +34,7 @@ export const PAGE_META: Record<PageRoute, PageMeta> = {
       'Powering a Greener Tomorrow. JD Global Green Energy Private Limited designs, builds, owns, and maintains solar, wind, hybrid, and battery storage plants from Rajkot, Gujarat.',
     keywords: sharedKeywords,
     image: DEFAULT_OG_IMAGE,
+    imageAlt: DEFAULT_OG_IMAGE_ALT,
     path: '/',
   },
   services: {
@@ -41,6 +43,7 @@ export const PAGE_META: Record<PageRoute, PageMeta> = {
       'Turnkey Solar EPC, independent power generation, plant O&M, battery energy storage, and wind-solar hybrid projects engineered in Rajkot for industries across India.',
     keywords: 'Solar EPC, IPP power purchase, solar O&M, BESS storage, wind hybrid, rooftop solar Gujarat',
     image: `${SITE_ORIGIN}/photos/solar-farm.jpg`,
+    imageAlt: 'Utility-scale solar farm engineered by JD Global Green Energy in Gujarat',
     path: '/services',
   },
   projects: {
@@ -49,6 +52,7 @@ export const PAGE_META: Record<PageRoute, PageMeta> = {
       'Utility solar parks, industrial rooftops, Kutch wind-solar hybrid feeders, BESS, IPP, and O&M portfolios delivered by JD Global Green Energy Private Limited.',
     keywords: 'solar park Gujarat, rooftop solar Rajkot, wind solar hybrid Kutch, BESS project, solar O&M portfolio',
     image: `${SITE_ORIGIN}/photos/aerial-solar.jpg`,
+    imageAlt: 'Aerial view of a utility-scale solar park delivered by JD Global Green Energy',
     path: '/projects',
   },
   about: {
@@ -57,6 +61,7 @@ export const PAGE_META: Record<PageRoute, PageMeta> = {
       'Meet JD GLOBAL GREEN ENERGY PRIVATE LIMITED, led by Director Dharmesh Desani from Kothariya, Rajkot, Gujarat.',
     keywords: 'JD Global Green Energy about, Dharmesh Desani, Rajkot renewable company, GSTIN 24AAHCJ7387H1Z6',
     image: `${SITE_ORIGIN}/photos/engineers.jpg`,
+    imageAlt: 'Engineers at a JD Global Green Energy renewable power site',
     path: '/about',
   },
   contact: {
@@ -65,6 +70,7 @@ export const PAGE_META: Record<PageRoute, PageMeta> = {
       'Request a solar, wind, hybrid, or BESS proposal. Call +91 9662311964 or email info@jdglobalgreen.com. Galaxy Industrial Area, Kothariya, Rajkot, Gujarat 360022.',
     keywords: 'solar quote Rajkot, JD Global Green Energy contact, info@jdglobalgreen.com',
     image: `${SITE_ORIGIN}/photos/rooftop-sunset.jpg`,
+    imageAlt: 'Industrial rooftop solar plant at sunset in Rajkot, Gujarat',
     path: '/contact',
   },
 };

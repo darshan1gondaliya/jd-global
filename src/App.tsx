@@ -30,9 +30,11 @@ export default function App({ url = '/' }: { url?: string }) {
     set('meta[property="og:description"]', meta.description);
     set('meta[property="og:url"]', canonical);
     set('meta[property="og:image"]', meta.image);
+    set('meta[property="og:image:alt"]', meta.imageAlt);
     set('meta[name="twitter:title"]', meta.title);
     set('meta[name="twitter:description"]', meta.description);
     set('meta[name="twitter:image"]', meta.image);
+    set('meta[name="twitter:image:alt"]', meta.imageAlt);
     document.querySelector('link[rel="canonical"]')?.setAttribute('href', canonical);
   }, [currentPage]);
 

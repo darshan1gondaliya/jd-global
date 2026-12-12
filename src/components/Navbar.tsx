@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { COMPANY_INFO, PageRoute, phoneHref, whatsappHref } from '../data/companyData';
 import { WhatsAppIcon } from './WhatsAppIcon';
-import { PHOTOS } from '../photos';
+import { LOGO_ALT, PHOTOS } from '../photos';
 import { pathFromPage } from '../routes';
 
 interface NavbarProps {
@@ -64,7 +64,13 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
           aria-label="JD Global Green Energy Private Limited Home"
         >
           <span className="inline-flex items-center gap-2.5">
-            <img src={PHOTOS.logo} alt="" width={48} height={48} className="h-12 w-12 object-contain" />
+            <img
+              src={PHOTOS.logo}
+              alt={LOGO_ALT}
+              width={1024}
+              height={819}
+              className="h-12 w-auto object-contain"
+            />
             <span className="leading-tight text-[#0b2a6b]">
               <span className="block text-sm font-extrabold tracking-tight">JD GLOBAL</span>
               <span className="block text-[11px] font-bold text-[#2ea21f] tracking-wide">GREEN ENERGY</span>

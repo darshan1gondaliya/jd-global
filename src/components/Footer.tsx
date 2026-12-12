@@ -1,5 +1,6 @@
 import React from 'react';
 import { COMPANY_INFO, PageRoute, phoneHref, whatsappHref } from '../data/companyData';
+import { LOGO_ALT, PHOTOS } from '../photos';
 import { WhatsAppIcon } from './WhatsAppIcon';
 import { pathFromPage } from '../routes';
 
@@ -16,7 +17,13 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenLegal }) => {
           {/* Brand & Registered HQ */}
           <div className="lg:col-span-5 space-y-4">
             <div className="inline-flex items-center gap-3 bg-white px-3.5 py-2 rounded-2xl">
-              <img src="/photos/logo-mark.png" alt="JD Global Green Energy logo" className="h-12 w-12 object-contain" />
+              <img
+                src={PHOTOS.logo}
+                alt={LOGO_ALT}
+                width={1024}
+                height={819}
+                className="h-20 w-auto object-contain"
+              />
             </div>
             <p className="text-sm font-semibold text-white tracking-wide">
               {COMPANY_INFO.legalName}

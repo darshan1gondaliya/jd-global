@@ -362,7 +362,13 @@ export const HomePage: React.FC<HomePageProps> = ({
 
       {/* 6. Conversion CTA Band */}
       <section className="relative py-16 lg:py-20 text-white overflow-hidden">
-        <img src={PHOTOS.band} alt="" className="absolute inset-0 h-full w-full object-cover" />
+        <img
+          src={PHOTOS.band}
+          alt="Wide view of a solar project used behind the JD Global Green Energy quote banner"
+          width={1600}
+          height={700}
+          className="absolute inset-0 h-full w-full object-cover"
+        />
         <div className="absolute inset-0 bg-gradient-to-r from-[#0b2a6b]/90 to-[#1646a8]/75" />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
           <div className="space-y-3 max-w-2xl">

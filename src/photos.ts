@@ -13,8 +13,11 @@ export const PHOTOS = {
   engineers: '/photos/engineers.jpg',
   bess: '/photos/bess.jpg',
   band: '/photos/project-band.jpg',
-  logo: '/photos/logo-mark.png',
+  logo: '/photos/jd-global-green-energy-logo.jpg',
 } as const;
+
+export const LOGO_ALT =
+  'JD Global Green Energy Private Limited logo with a globe, solar panel, wind turbines, and sun';
 
 export const SERVICE_PHOTOS: Record<string, { src: string; alt: string }> = {
   'solar-epc': { src: PHOTOS.solarPanels, alt: 'Ground-mounted solar panels in sunlight' },
@@ -35,3 +38,5 @@ export const PROJECT_PHOTOS: Record<string, { src: string; alt: string }> = {
 
 export const SITE_ORIGIN = 'https://www.jdglobalgreen.com';
 export const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}/photos/hero-solar-wind.jpg`;
+export const DEFAULT_OG_IMAGE_ALT =
+  'Solar panels and wind turbines on a green hillside — JD Global Green Energy';

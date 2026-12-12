@@ -19,10 +19,13 @@ const routes = [
   { path: "/contact", changefreq: "monthly", priority: "0.7" },
 ];
 
+const lastmod = new Date().toISOString().slice(0, 10);
+
 const urlEntries = routes
   .map(
     ({ path: routePath, changefreq, priority }) => `  <url>
     <loc>${siteUrl}${routePath === "/" ? "/" : routePath}</loc>
+    <lastmod>${lastmod}</lastmod>
     <changefreq>${changefreq}</changefreq>
     <priority>${priority}</priority>
   </url>`,

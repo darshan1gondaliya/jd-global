@@ -35,7 +35,7 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onRequestQuote }) =>
         title="Solar, hybrid, and storage installations"
         lede="Representative utility-scale parks, captive industrial rooftops, battery storage feeders, and O&M portfolios across Gujarat."
         image={PHOTOS.aerial}
-        imageAlt="Aerial solar park"
+        imageAlt="Aerial view of a utility-scale solar park delivered by JD Global Green Energy"
       />
       <section className="bg-white border-b border-[#e1ecd8] py-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">

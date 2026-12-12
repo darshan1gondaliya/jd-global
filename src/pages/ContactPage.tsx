@@ -113,7 +113,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ prefillNote = '' }) =>
         title="Request a project proposal or site feasibility survey"
         lede="Connect directly with our Rajkot engineering team for Solar EPC proposals, IPP Open Access tariffs, BESS sizing, or O&M fleet audits."
         image={PHOTOS.rooftop}
-        imageAlt="Industrial rooftop solar installation"
+        imageAlt="Industrial rooftop solar installation by JD Global Green Energy"
       />
 
       {/* Main Content */}

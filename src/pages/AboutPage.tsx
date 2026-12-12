@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { ArrowRight, CheckCircle2, Download, Mail, MapPin, Phone } from 'lucide-react';
 import { COMPANY_INFO, PageRoute } from '../data/companyData';
 import { PageHero } from '../components/PageHero';
-import { PHOTOS } from '../photos';
+import { LOGO_ALT, PHOTOS } from '../photos';
 
 interface AboutPageProps {
   onNavigate: (page: PageRoute) => void;
@@ -48,7 +48,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, onRequestQuote
         title={COMPANY_INFO.legalName}
         lede="Headquartered in Rajkot, Gujarat, we engineer, build, own, and maintain high-yield renewable power infrastructure for industrial and commercial energy consumers across India."
         image={PHOTOS.engineers}
-        imageAlt="Engineers at a renewable energy site"
+        imageAlt="Engineers at a JD Global Green Energy renewable power site"
       />
       <section className="bg-white border-b border-[#e1ecd8] py-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
@@ -58,7 +58,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, onRequestQuote
 
           <div className="lg:col-span-4 flex lg:justify-end">
             <div className="bg-slate-50 border border-slate-200 rounded-xl p-6 flex items-center gap-4 w-full sm:w-auto">
-              <img src={PHOTOS.logo} alt="" width={64} height={64} className="w-16 h-16 shrink-0 object-contain" />
+              <img src={PHOTOS.logo} alt={LOGO_ALT} width={1024} height={819} className="h-24 w-auto shrink-0 object-contain" />
               <div>
                 <p className="text-sm font-bold text-slate-900">{COMPANY_INFO.tagline}</p>
                 <p className="text-xs text-slate-600 mt-0.5">{COMPANY_INFO.subTagline}</p>
@@ -256,7 +256,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, onRequestQuote
               </div>
             ) : (
               <div className="p-8 bg-slate-50 border border-slate-200 rounded-xl flex items-center gap-4">
-                <img src={PHOTOS.logo} alt="" width={48} height={48} className="w-12 h-12 shrink-0 object-contain" />
+                <img src={PHOTOS.logo} alt={LOGO_ALT} width={1024} height={819} className="h-16 w-auto shrink-0 object-contain" />
                 <div>
                   <p className="font-semibold text-slate-900">{COMPANY_INFO.legalName}</p>
                   <p className="text-sm text-slate-600">{COMPANY_INFO.tagline}</p>
