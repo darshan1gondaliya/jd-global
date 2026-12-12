@@ -52,35 +52,27 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
       </div>
     </div>
     <header className="bg-white shadow-[0_2px_14px_#0b2a6b18] border-b-[3px] border-[#2ea21f]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[74px] flex items-center justify-between gap-8">
-        {/* Zone 1: Single-line Brand Wordmark */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center justify-between gap-6">
         <a
           href="/"
           onClick={(e) => {
             e.preventDefault();
             handleNav('home');
           }}
-          className="focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-600 rounded-md whitespace-nowrap shrink-0"
+          className="focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-600 rounded-md shrink-0"
           aria-label="JD Global Green Energy Private Limited Home"
         >
-          <span className="inline-flex items-center gap-2.5">
-            <img
-              src={PHOTOS.logo}
-              alt={LOGO_ALT}
-              width={1024}
-              height={819}
-              className="h-12 w-auto object-contain"
-            />
-            <span className="leading-tight text-[#0b2a6b]">
-              <span className="block text-sm font-extrabold tracking-tight">JD GLOBAL</span>
-              <span className="block text-[11px] font-bold text-[#2ea21f] tracking-wide">GREEN ENERGY</span>
-            </span>
-          </span>
+          <img
+            src={PHOTOS.logo}
+            alt={LOGO_ALT}
+            width={1024}
+            height={819}
+            className="block h-14 w-auto sm:h-[4.25rem] object-contain"
+          />
         </a>
 
-        {/* Zone 2: 5 concise single-line navigation links */}
         <nav
-          className="hidden md:flex items-center gap-7"
+          className="hidden md:flex items-center gap-6 lg:gap-9"
           aria-label="Primary Navigation"
         >
           {NAV_ITEMS.map((item) => {
@@ -94,7 +86,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
                   handleNav(item.id);
                 }}
                 aria-current={isActive ? 'page' : undefined}
-                className={`relative py-2 text-sm font-semibold transition-colors whitespace-nowrap shrink-0 ${
+                className={`relative py-2 text-sm lg:text-base font-semibold tracking-wide transition-colors whitespace-nowrap shrink-0 ${
                   isActive
                     ? 'text-[#2ea21f]'
                     : 'text-[#0b2a6b] hover:text-[#2ea21f]'
@@ -117,7 +109,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
           <button
             type="button"
             onClick={() => handleNav('contact')}
-            className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 min-h-[40px] text-sm font-bold text-white rounded-full bg-gradient-to-r from-[#2ea21f] to-[#7ac943] shadow-[0_8px_20px_#2ea21f44] whitespace-nowrap shrink-0 cursor-pointer"
+            className="hidden sm:inline-flex items-center justify-center px-6 py-3 min-h-[46px] text-base font-bold text-white rounded-full bg-gradient-to-r from-[#2ea21f] to-[#7ac943] shadow-[0_8px_20px_#2ea21f44] whitespace-nowrap shrink-0 cursor-pointer"
           >
             Request Quote
           </button>
@@ -150,7 +142,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
                   type="button"
                   onClick={() => handleNav(item.id)}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`w-full text-left px-4 py-3 min-h-[44px] rounded-lg text-base font-medium transition-colors cursor-pointer ${
+                  className={`w-full text-left px-4 py-3 min-h-[48px] rounded-lg text-base font-semibold transition-colors cursor-pointer ${
                     isActive
                       ? 'bg-emerald-50 text-emerald-800 font-semibold'
                       : 'text-slate-700 hover:bg-slate-50 hover:text-slate-900'

@@ -22,7 +22,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenLegal }) => {
                 alt={LOGO_ALT}
                 width={1024}
                 height={819}
-                className="h-20 w-auto object-contain"
+                className="h-28 w-auto object-contain"
               />
             </div>
             <p className="text-sm font-semibold text-white tracking-wide">
