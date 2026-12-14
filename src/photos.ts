@@ -14,6 +14,7 @@ export const PHOTOS = {
   bess: '/photos/bess.jpg',
   band: '/photos/project-band.jpg',
   logo: '/photos/jd-global-green-energy-logo.jpg',
+  logoTransparent: '/photos/jd-global-green-energy-logo-transparent.png',
 } as const;
 
 export const LOGO_ALT =

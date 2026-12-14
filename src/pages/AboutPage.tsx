@@ -58,7 +58,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, onRequestQuote
 
           <div className="lg:col-span-4 flex lg:justify-end">
             <div className="bg-slate-50 border border-slate-200 rounded-xl p-6 flex items-center gap-4 w-full sm:w-auto">
-              <img src={PHOTOS.logo} alt={LOGO_ALT} width={1024} height={819} className="h-24 w-auto shrink-0 object-contain" />
+              <img src={PHOTOS.logo} alt={LOGO_ALT} width={1024} height={682} className="h-24 w-auto shrink-0 object-contain" />
               <div>
                 <p className="text-sm font-bold text-slate-900">{COMPANY_INFO.tagline}</p>
                 <p className="text-xs text-slate-600 mt-0.5">{COMPANY_INFO.subTagline}</p>
@@ -256,7 +256,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, onRequestQuote
               </div>
             ) : (
               <div className="p-8 bg-slate-50 border border-slate-200 rounded-xl flex items-center gap-4">
-                <img src={PHOTOS.logo} alt={LOGO_ALT} width={1024} height={819} className="h-16 w-auto shrink-0 object-contain" />
+                <img src={PHOTOS.logo} alt={LOGO_ALT} width={1024} height={682} className="h-16 w-auto shrink-0 object-contain" />
                 <div>
                   <p className="font-semibold text-slate-900">{COMPANY_INFO.legalName}</p>
                   <p className="text-sm text-slate-600">{COMPANY_INFO.tagline}</p>

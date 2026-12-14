@@ -66,7 +66,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
             src={PHOTOS.logo}
             alt={LOGO_ALT}
             width={1024}
-            height={819}
+            height={682}
             className="block h-14 w-auto sm:h-[4.25rem] object-contain"
           />
         </a>

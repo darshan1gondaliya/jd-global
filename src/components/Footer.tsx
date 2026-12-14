@@ -16,15 +16,13 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenLegal }) => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
           {/* Brand & Registered HQ */}
           <div className="lg:col-span-5 space-y-4">
-            <div className="inline-flex items-center gap-3 bg-white px-3.5 py-2 rounded-2xl">
-              <img
-                src={PHOTOS.logo}
-                alt={LOGO_ALT}
-                width={1024}
-                height={819}
-                className="h-28 w-auto object-contain"
-              />
-            </div>
+            <img
+              src={PHOTOS.logoTransparent}
+              alt={LOGO_ALT}
+              width={1024}
+              height={682}
+              className="h-32 w-auto object-contain"
+            />
             <p className="text-sm font-semibold text-white tracking-wide">
               {COMPANY_INFO.legalName}
             </p>
