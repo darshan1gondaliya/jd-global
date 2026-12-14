@@ -1,8 +1,16 @@
 import React from 'react';
+import { Facebook, Instagram, Linkedin, Youtube } from 'lucide-react';
 import { COMPANY_INFO, PageRoute, phoneHref, whatsappHref } from '../data/companyData';
 import { LOGO_ALT, PHOTOS } from '../photos';
 import { WhatsAppIcon } from './WhatsAppIcon';
 import { pathFromPage } from '../routes';
+
+const SOCIAL_ICONS = {
+  Facebook,
+  Instagram,
+  LinkedIn: Linkedin,
+  YouTube: Youtube,
+} as const;
 
 interface FooterProps {
   onNavigate: (page: PageRoute) => void;
@@ -32,6 +40,24 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenLegal }) => {
             <div className="pt-1 text-sm text-[#d5e0f5] space-y-1">
               <p className="text-[#7ac943] font-semibold uppercase tracking-wider text-xs">Registered Office</p>
               <p className="text-white">{COMPANY_INFO.address}</p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2 pt-1">
+              {COMPANY_INFO.socials.map((social) => {
+                const Icon = SOCIAL_ICONS[social.name];
+                return (
+                  <a
+                    key={social.name}
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${social.name} — JD Global Green Energy`}
+                    className="inline-flex items-center gap-2 rounded-full border border-white/25 px-3 py-1.5 text-sm text-white hover:border-[#7ac943] hover:text-[#7ac943] transition-colors"
+                  >
+                    <Icon className="w-4 h-4" aria-hidden="true" />
+                    {social.name}
+                  </a>
+                );
+              })}
             </div>
           </div>
 

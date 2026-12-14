@@ -59,6 +59,12 @@ export const COMPANY_INFO = {
     operations: 'om@jdglobalgreen.com',
   },
   website: 'www.jdglobalgreen.com',
+  socials: [
+    { name: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61597266283592' },
+    { name: 'Instagram', href: 'https://www.instagram.com/jdglobalgreen' },
+    { name: 'LinkedIn', href: 'https://www.linkedin.com/company/jdglobalgreen/' },
+    { name: 'YouTube', href: 'https://www.youtube.com/@jdglobalgreen' },
+  ] as const,
   registration: {
     cin: 'U95210GJ2026PTC187174',
     gstin: '24AAHCJ7387H1Z6',
