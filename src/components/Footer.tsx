@@ -28,7 +28,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenLegal }) => {
               src={PHOTOS.logoTransparent}
               alt={LOGO_ALT}
               width={1024}
-              height={682}
+              height={683}
               className="h-32 w-auto object-contain"
             />
             <p className="text-sm font-semibold text-white tracking-wide">
