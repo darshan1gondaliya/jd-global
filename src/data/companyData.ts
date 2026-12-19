@@ -242,12 +242,12 @@ export const PROJECTS_DATA: ProjectCase[] = [
     category: 'O&M',
     location: 'Location withheld',
     capacity: '1.805 MWp DC',
-    commissioned: 'O&M term from August 2026',
+    commissioned: '5-year O&M from August 2026',
     clientType: 'Industrial captive solar owner',
     annualYield: '2.0 MW ABB string inverter',
     co2Offset: 'Single-axis tracker',
     summary:
-      'Five-year operation and maintenance of a ground-mounted solar plant with a single-axis tracker, compact substation, module-cleaning water system, weather station, and 11 kV evacuation line. The site name and client are withheld.',
+      'Five-year operation and maintenance of a ground-mounted solar plant, with the first year running from August 2026 to July 2027. The plant has a single-axis tracker, compact substation, module-cleaning water system, weather station, and 11 kV evacuation line. The site name and client are withheld.',
     architecture: [
       '5,309 × 340/330 Wp modules (REC / Pixon)',
       'ABB 2 MW string inverter and Electrotherm 2.5 MVA, 11/0.66 kV compact substation',
@@ -277,6 +277,66 @@ export const PROJECTS_DATA: ProjectCase[] = [
     ],
     impactOutcome:
       'Scope includes wet and dry module cleaning, vegetation control, 33 kV line checks, daily generation reporting, and statutory coordination with the DISCOM and transmission utility.',
+  },
+  {
+    id: 'inverter-amc-six',
+    title: 'Bonfiglioli Inverter AMC, 6 Units',
+    category: 'O&M',
+    location: 'Location withheld',
+    capacity: '6 Bonfiglioli inverters',
+    commissioned: 'AMC from March 2026 to March 2027',
+    clientType: 'Solar plant owner',
+    annualYield: '6 site visits included',
+    co2Offset: 'Inverter AMC',
+    summary:
+      'Annual maintenance contract for six Bonfiglioli inverters, including six site visits. Extra visits, AEC unit repair, and HPC card repair are available if required. The site name and client are withheld.',
+    architecture: [
+      'AMC covering 6 Bonfiglioli inverters',
+      'Six site visits included in the contract period',
+      'Optional AEC unit repair, up to 5 units',
+      'Optional HPC card repair, up to 5 cards',
+    ],
+    impactOutcome: 'Contract period runs from 25 March 2026 to 24 March 2027.',
+  },
+  {
+    id: 'inverter-repair-15mw',
+    title: '15 MW Plant Inverter Repair',
+    category: 'O&M',
+    location: 'Location withheld',
+    capacity: '15 MW plant',
+    commissioned: 'Service order July 2026',
+    clientType: 'Utility-scale solar asset owner',
+    annualYield: '8 AEC units repaired',
+    co2Offset: 'Bonfiglioli inverters',
+    summary:
+      'On-site repair of Bonfiglioli inverter AEC units and communication cards at a 15 MW solar plant. The site name and client are withheld.',
+    architecture: [
+      '5 AEC units with Type 01 faults and 3 AEC units with Type 02 faults',
+      '4 HPC cards, 12 EM I/O cards, 12 CM cards, and 8 CM PDU cards',
+      'Work scheduled for completion by 31 July 2026',
+      'Six-month warranty on the repair',
+    ],
+    impactOutcome: 'Service order dated 8 July 2026, with completion required by 31 July 2026.',
+  },
+  {
+    id: 'inverter-repair-rate-contract',
+    title: 'Bonfiglioli Inverter Repair Rate Contract',
+    category: 'O&M',
+    location: 'Location withheld',
+    capacity: 'Multiple solar SPVs',
+    commissioned: 'April 2024 to September 2024',
+    clientType: 'Solar asset portfolio owner',
+    annualYield: 'AEC and card repair',
+    co2Offset: 'Bonfiglioli inverters',
+    summary:
+      'Rate contract for repairing AEC units and other Bonfiglioli inverter spares across a portfolio of solar plants. Repair was scheduled within 7 to 15 days of confirmation. Plant names and locations are withheld.',
+    architecture: [
+      'AEC repair for listed inverter fault codes, including critical fault F0730',
+      'HPC, PSU, EM-IO, communication, and G-26 card repair',
+      'Heat-sink fan, cabinet fan, and CM PVS relay repair',
+      'Three-month warranty after site testing',
+    ],
+    impactOutcome: 'Rate contract valid from 1 April 2024 to 30 September 2024, covering inverter repair for the portfolio.',
   },
 ];
 

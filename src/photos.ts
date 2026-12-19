@@ -37,6 +37,18 @@ export const PROJECT_PHOTOS: Record<string, { src: string; alt: string }> = {
     src: PHOTOS.aerial,
     alt: 'Illustrative aerial view of a solar plant, not the client site',
   },
+  'inverter-amc-six': {
+    src: PHOTOS.technician,
+    alt: 'Illustrative view of inverter maintenance, not the client site',
+  },
+  'inverter-repair-15mw': {
+    src: PHOTOS.maintenance,
+    alt: 'Illustrative view of solar plant maintenance, not the client site',
+  },
+  'inverter-repair-rate-contract': {
+    src: PHOTOS.engineers,
+    alt: 'Illustrative view of engineers at a solar site, not the client site',
+  },
 };
 
 export const SITE_ORIGIN = 'https://www.jdglobalgreen.com';

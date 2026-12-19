@@ -217,7 +217,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 Ground-mounted plants maintained under live O&amp;M scopes
               </h2>
               <p className="text-sm text-slate-600 leading-relaxed">
-                These references come from solar O&amp;M work by JD Electrical &amp; Trading, the sister company of JD Global Green Energy. Site names and locations are withheld.
+                These references come from solar O&amp;M and inverter repair work by JD Electrical &amp; Trading, the sister company of JD Global Green Energy. Site names and locations are withheld.
               </p>
             </div>
             <button
@@ -225,7 +225,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               onClick={() => onNavigate('projects')}
               className="inline-flex items-center gap-2 px-5 py-2.5 min-h-[40px] bg-slate-100 hover:bg-slate-200 text-slate-900 text-sm font-semibold rounded-lg transition-colors self-start md:self-auto cursor-pointer whitespace-nowrap"
             >
-              <span>View both O&amp;M references</span>
+              <span>View all O&amp;M references</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>
