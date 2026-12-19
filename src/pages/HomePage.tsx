@@ -6,11 +6,11 @@ import {
   PageRoute,
   PROJECTS_DATA,
   SERVICES_DATA,
-  TESTIMONIALS,
 } from '../data/companyData';
 import { HybridArchitectureDiagramSVG } from '../components/EnergyIllustrations';
 import { GreenSwoosh } from '../components/PageHero';
 import { SolarCalculator } from '../components/SolarCalculator';
+import { OmReporting } from '../components/OmReporting';
 import { PHOTOS, PROJECT_PHOTOS, SERVICE_PHOTOS } from '../photos';
 
 interface HomePageProps {
@@ -24,7 +24,7 @@ export const HomePage: React.FC<HomePageProps> = ({
   onSelectService,
   onRequestQuote,
 }) => {
-  const featuredProjects = PROJECTS_DATA.slice(0, 3);
+  const featuredProjects = PROJECTS_DATA;
 
   return (
     <div>
@@ -211,18 +211,21 @@ export const HomePage: React.FC<HomePageProps> = ({
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div className="space-y-3 max-w-2xl">
               <p className="text-xs font-semibold uppercase tracking-wider text-emerald-700">
-                Commissioned &amp; Active Portfolio
+                O&amp;M references
               </p>
               <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 text-balance">
-                Measured yield across industrial feeders and utility parks
+                Ground-mounted plants maintained under live O&amp;M scopes
               </h2>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                These references come from solar O&amp;M work by JD Electrical &amp; Trading, the sister company of JD Global Green Energy. Site names and locations are withheld.
+              </p>
             </div>
             <button
               type="button"
               onClick={() => onNavigate('projects')}
               className="inline-flex items-center gap-2 px-5 py-2.5 min-h-[40px] bg-slate-100 hover:bg-slate-200 text-slate-900 text-sm font-semibold rounded-lg transition-colors self-start md:self-auto cursor-pointer whitespace-nowrap"
             >
-              <span>Browse All 6 Case Studies</span>
+              <span>View both O&amp;M references</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>
@@ -263,7 +266,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                       </p>
                     </div>
                     <div className="min-w-0">
-                      <p className="font-semibold uppercase tracking-wide text-[#2ea21f]">Annual Yield</p>
+                      <p className="font-semibold uppercase tracking-wide text-[#2ea21f]">Plant detail</p>
                       <p className="mt-1 font-mono font-semibold text-[#0b2a6b] leading-snug">
                         {project.annualYield}
                       </p>
@@ -276,30 +279,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             })}
           </div>
 
-          {/* Adjacent Client Proof */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4">
-            {TESTIMONIALS.map((item) => (
-              <figure
-                key={item.author}
-                className="bg-slate-900 text-slate-100 rounded-xl p-6 sm:p-8 flex flex-col justify-between space-y-6"
-              >
-                <blockquote className="text-base sm:text-lg leading-relaxed text-slate-200">
-                  “{item.quote}”
-                </blockquote>
-                <figcaption className="pt-4 border-t border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                  <div>
-                    <p className="text-sm font-semibold text-white">{item.author}</p>
-                    <p className="text-xs text-slate-400">
-                      {item.role} · {item.organization}
-                    </p>
-                  </div>
-                  <span className="text-xs font-mono text-emerald-400 tabular-nums">
-                    {item.metric}
-                  </span>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
+          <OmReporting />
         </div>
       </section>
 
@@ -411,7 +391,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               onClick={() => onNavigate('projects')}
               className="inline-flex items-center justify-center px-5 py-3.5 min-h-[44px] border border-slate-500 hover:border-white text-white text-sm font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
-              View Case Studies
+              View O&amp;M references
             </button>
           </div>
         </div>

@@ -32,10 +32,10 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onRequestQuote }) =>
     <div className="bg-[#eef8e6] min-h-screen">
       <PageHero
         eyebrow="Engineering Track Record"
-        title="Solar, hybrid, and storage installations"
-        lede="Representative utility-scale parks, captive industrial rooftops, battery storage feeders, and O&M portfolios across Gujarat."
+        title="Solar O&M references"
+        lede="Ground-mounted plants maintained under O&M scopes from JD Electrical & Trading. Site names and locations are withheld."
         image={PHOTOS.aerial}
-        imageAlt="Aerial view of a utility-scale solar park delivered by JD Global Green Energy"
+        imageAlt="Illustrative aerial view of a ground-mounted solar plant"
       />
       <section className="bg-white border-b border-[#e1ecd8] py-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
@@ -109,7 +109,7 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onRequestQuote }) =>
                       </p>
                     </div>
                     <div className="min-w-0">
-                      <p className="font-semibold uppercase tracking-wide text-[#2ea21f]">Annual Yield</p>
+                      <p className="font-semibold uppercase tracking-wide text-[#2ea21f]">Plant detail</p>
                       <p className="mt-1 font-mono font-semibold text-[#0b2a6b] leading-snug">
                         {project.annualYield}
                       </p>
@@ -118,7 +118,7 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onRequestQuote }) =>
 
                   <div className="flex items-center justify-between gap-3 pt-2 border-t border-[#d7ebc8]">
                     <span className="text-xs text-[#5b6b85] font-mono">
-                      CO₂: {project.co2Offset}
+                      {project.co2Offset}
                     </span>
                     <button
                       type="button"
@@ -133,6 +133,9 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onRequestQuote }) =>
               </article>
             ))}
           </div>
+          {filteredProjects.length === 0 && (
+            <p className="text-sm text-slate-600">No O&amp;M references in this category.</p>
+          )}
         </div>
       </section>
 
@@ -180,13 +183,13 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onRequestQuote }) =>
                 </p>
               </div>
               <div>
-                <p className="text-slate-500">Annual Yield</p>
+                <p className="text-slate-500">Plant detail</p>
                 <p className="mt-1 font-mono font-semibold text-emerald-700 tabular-nums">
                   {selectedProject.annualYield}
                 </p>
               </div>
               <div>
-                <p className="text-slate-500">CO₂ Offset</p>
+                <p className="text-slate-500">Configuration</p>
                 <p className="mt-1 font-mono font-semibold text-slate-900 tabular-nums">
                   {selectedProject.co2Offset}
                 </p>
@@ -196,7 +199,7 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onRequestQuote }) =>
                 <p className="mt-1 font-semibold text-slate-900">{selectedProject.clientType}</p>
               </div>
               <div>
-                <p className="text-slate-500">Commissioned</p>
+                <p className="text-slate-500">Engagement</p>
                 <p className="mt-1 font-semibold text-slate-900">{selectedProject.commissioned}</p>
               </div>
             </div>

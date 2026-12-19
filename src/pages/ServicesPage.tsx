@@ -4,6 +4,7 @@ import { ENGINEERING_WORKFLOW, SERVICES_DATA } from '../data/companyData';
 import { HybridArchitectureDiagramSVG } from '../components/EnergyIllustrations';
 import { PageHero } from '../components/PageHero';
 import { PHOTOS } from '../photos';
+import { OmReporting } from '../components/OmReporting';
 
 interface ServicesPageProps {
   selectedServiceId: string;
@@ -139,6 +140,8 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                 </div>
               </div>
             </div>
+
+            {activeService.id === 'om' ? <OmReporting /> : null}
 
             {activeService.id === 'wind-hybrid' || activeService.id === 'bess' ? (
               <div className="pt-4">

@@ -1,0 +1,27 @@
+# JD Global Green Energy Private Limited
+
+> JD Global Green Energy Private Limited is a renewable energy company based in Kothariya, Rajkot, Gujarat. It works on solar EPC, independent power generation, plant operation and maintenance, battery storage, and wind-solar hybrid projects.
+
+## Company
+
+- Legal name: JD GLOBAL GREEN ENERGY PRIVATE LIMITED
+- Website: https://www.jdglobalgreen.com
+- Email: info@jdglobalgreen.com
+- Phone: +91 9662311964
+- Office: +91 9687070881
+- Address: Plot No. 246, 247 and 248, RS No. 211/P1 and P2, Galaxy Industrial Area, Near Railway Crossing, Kothariya, Rajkot, Gujarat 360022, India
+- CIN: U95210GJ2026PTC187174
+- GSTIN: 24AAHCJ7387H1Z6
+
+## Pages
+
+- [Home](https://www.jdglobalgreen.com/): Company overview and solar, wind, hybrid, and storage services.
+- [Services](https://www.jdglobalgreen.com/services): Solar EPC, IPP, O&M, BESS, and wind-solar hybrid services.
+- [Projects](https://www.jdglobalgreen.com/projects): Solar O&M references. Client names and site locations are withheld.
+- [About](https://www.jdglobalgreen.com/about): Company profile, director, and statutory registrations.
+- [Contact](https://www.jdglobalgreen.com/contact): Quote requests and contact details.
+
+## Optional
+
+- [Sitemap](https://www.jdglobalgreen.com/sitemap.xml)
+- [Robots](https://www.jdglobalgreen.com/robots.txt)

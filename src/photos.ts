@@ -29,12 +29,14 @@ export const SERVICE_PHOTOS: Record<string, { src: string; alt: string }> = {
 };
 
 export const PROJECT_PHOTOS: Record<string, { src: string; alt: string }> = {
-  'saurashtra-12mw': { src: PHOTOS.aerial, alt: 'Aerial view of a utility-scale solar park' },
-  'galaxy-industrial-rooftop': { src: PHOTOS.rooftopSunset, alt: 'Industrial rooftop solar plant at sunset' },
-  'kutch-hybrid-park': { src: PHOTOS.hero, alt: 'Solar panels and wind turbines on a green ridge' },
-  'morbi-bess-microgrid': { src: PHOTOS.bess, alt: 'Containerized battery storage at a solar site' },
-  'gujarat-ipp-open-access': { src: PHOTOS.solarFarm, alt: 'Rows of solar modules across open land' },
-  'saurashtra-om-portfolio': { src: PHOTOS.maintenance, alt: 'Engineers maintaining a solar installation' },
+  'tracker-ground-mount-om': {
+    src: PHOTOS.solarFarm,
+    alt: 'Illustrative view of a ground-mounted solar plant, not the client site',
+  },
+  'utility-ground-mount-om': {
+    src: PHOTOS.aerial,
+    alt: 'Illustrative aerial view of a solar plant, not the client site',
+  },
 };
 
 export const SITE_ORIGIN = 'https://www.jdglobalgreen.com';

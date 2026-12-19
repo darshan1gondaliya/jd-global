@@ -47,10 +47,10 @@ export const PAGE_META: Record<PageRoute, PageMeta> = {
     path: '/services',
   },
   projects: {
-    title: 'Solar, Wind & Storage Projects | JD Global Green Energy',
+    title: 'Solar O&M References | JD Global Green Energy',
     description:
-      'Utility solar parks, industrial rooftops, Kutch wind-solar hybrid feeders, BESS, IPP, and O&M portfolios delivered by JD Global Green Energy Private Limited.',
-    keywords: 'solar park Gujarat, rooftop solar Rajkot, wind solar hybrid Kutch, BESS project, solar O&M portfolio',
+      'Solar O&M references for ground-mounted plants, with site names and locations withheld. Capacities and plant equipment are taken from the operating records.',
+    keywords: 'solar O&M portfolio, ground-mounted solar maintenance, JD Global Green Energy',
     image: `${SITE_ORIGIN}/photos/aerial-solar.jpg`,
     imageAlt: 'Aerial view of a utility-scale solar park delivered by JD Global Green Energy',
     path: '/projects',
