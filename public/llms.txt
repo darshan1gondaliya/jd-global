@@ -17,7 +17,7 @@
 
 - [Home](https://www.jdglobalgreen.com/): Company overview and solar, wind, hybrid, and storage services.
 - [Services](https://www.jdglobalgreen.com/services): Solar EPC, IPP, O&M, BESS, and wind-solar hybrid services.
-- [Projects](https://www.jdglobalgreen.com/projects): Solar O&M references. Client names and site locations are withheld.
+- [Projects](https://www.jdglobalgreen.com/projects): Solar O&M references, with the company name and site location from each work record.
 - [About](https://www.jdglobalgreen.com/about): Company profile, director, and statutory registrations.
 - [Contact](https://www.jdglobalgreen.com/contact): Quote requests and contact details.
 

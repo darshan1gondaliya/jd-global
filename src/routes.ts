@@ -49,7 +49,7 @@ export const PAGE_META: Record<PageRoute, PageMeta> = {
   projects: {
     title: 'Solar O&M References | JD Global Green Energy',
     description:
-      'Solar O&M references for ground-mounted plants, with site names and locations withheld. Capacities and plant equipment are taken from the operating records.',
+      'Solar O&M references for ground-mounted plants, with the company name and site location from each work record. Capacities and plant equipment are taken from the operating records.',
     keywords: 'solar O&M portfolio, ground-mounted solar maintenance, JD Global Green Energy',
     image: `${SITE_ORIGIN}/photos/aerial-solar.jpg`,
     imageAlt: 'Aerial view of a utility-scale solar park delivered by JD Global Green Energy',

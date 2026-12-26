@@ -63,7 +63,7 @@ const llms = `# JD Global Green Energy Private Limited
 
 - [Home](${siteUrl}/): Company overview and solar, wind, hybrid, and storage services.
 - [Services](${siteUrl}/services): Solar EPC, IPP, O&M, BESS, and wind-solar hybrid services.
-- [Projects](${siteUrl}/projects): Solar O&M references. Client names and site locations are withheld.
+- [Projects](${siteUrl}/projects): Solar O&M references, with the company name and site location from each work record.
 - [About](${siteUrl}/about): Company profile, director, and statutory registrations.
 - [Contact](${siteUrl}/contact): Quote requests and contact details.
 

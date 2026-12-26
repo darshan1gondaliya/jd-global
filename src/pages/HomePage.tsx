@@ -217,7 +217,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 Ground-mounted plants maintained under live O&amp;M scopes
               </h2>
               <p className="text-sm text-slate-600 leading-relaxed">
-                These references come from solar O&amp;M and inverter repair work by JD Electrical &amp; Trading, the sister company of JD Global Green Energy. Site names and locations are withheld.
+                These references come from solar O&amp;M and inverter repair work by JD Electrical &amp; Trading, the sister company of JD Global Green Energy. Cards show the company and site location from the work records.
               </p>
             </div>
             <button

@@ -33,7 +33,7 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onRequestQuote }) =>
       <PageHero
         eyebrow="Engineering Track Record"
         title="Solar O&M references"
-        lede="Ground-mounted plants maintained under O&M scopes from JD Electrical & Trading. Site names and locations are withheld."
+        lede="Ground-mounted plants maintained under O&M scopes from JD Electrical & Trading, with the company name and site location from each work record."
         image={PHOTOS.aerial}
         imageAlt="Illustrative aerial view of a ground-mounted solar plant"
       />

@@ -248,7 +248,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, onRequestQuote
               <div className="border border-slate-200 rounded-xl overflow-hidden bg-slate-50">
                 <img
                   src="/photos/company-profile.jpg"
-                  alt="JD Global Green Energy Private Limited company profile with logo, CIN, GSTIN, PAN, registered address, and phone numbers"
+                  alt="JD Global Green Energy Private Limited brand sheet with services, CIN, GSTIN, PAN, registered address, phone numbers, and email addresses"
                   referrerPolicy="no-referrer"
                   onError={() => setImgError(true)}
                   className="w-full h-auto object-contain"
