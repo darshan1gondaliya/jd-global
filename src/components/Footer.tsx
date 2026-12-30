@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Facebook, Instagram, Linkedin, Youtube } from 'lucide-react';
 import { COMPANY_INFO, PageRoute, phoneHref, whatsappHref } from '../data/companyData';
 import { LOGO_ALT, PHOTOS, webpSrcSet } from '../photos';
@@ -18,6 +18,11 @@ interface FooterProps {
 }
 
 export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenLegal }) => {
+  // The prerendered page holds the year it was built in. Hydrate with that, then remount the
+  // span with the current year; a plain mismatch would make React rebuild the whole page.
+  const [hydrated, setHydrated] = useState(false);
+  useEffect(() => setHydrated(true), []);
+
   return (
     <footer className="bg-[#0b2a6b] text-[#e7eefb] border-t-[6px] border-[#2ea21f]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-16">
@@ -145,7 +150,11 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenLegal }) => {
 
         <div className="mt-12 pt-8 border-t border-white/15 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#d5e0f5]">
           <p>
-            © {new Date().getFullYear()} {COMPANY_INFO.legalName}. All rights reserved.
+            ©{' '}
+            <span key={String(hydrated)} suppressHydrationWarning>
+              {new Date().getFullYear()}
+            </span>{' '}
+            {COMPANY_INFO.legalName}. All rights reserved.
           </p>
           <div className="flex items-center gap-6">
             <button
