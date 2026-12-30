@@ -410,10 +410,10 @@ export function phoneHref(phone: string): string {
   return `tel:${phone.replace(/[^\d+]/g, '')}`;
 }
 
-export function whatsappHref(phone: string = COMPANY_INFO.whatsapp): string {
+export function whatsappHref(
+  phone: string = COMPANY_INFO.whatsapp,
+  message = 'Hello JD Global Green Energy, I would like to discuss a renewable energy project.'
+): string {
   const digits = phone.replace(/\D/g, '');
-  const text = encodeURIComponent(
-    'Hello JD Global Green Energy, I would like to discuss a renewable energy project.'
-  );
-  return `https://wa.me/${digits}?text=${text}`;
+  return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
 }
