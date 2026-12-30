@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { ArrowRight, CheckCircle2, Download, Mail, MapPin, Phone } from 'lucide-react';
 import { COMPANY_INFO, PageRoute } from '../data/companyData';
 import { PageHero } from '../components/PageHero';
-import { LOGO_ALT, PHOTOS } from '../photos';
+import { LOGO_ALT, PHOTOS, webpSrcSet } from '../photos';
 
 interface AboutPageProps {
   onNavigate: (page: PageRoute) => void;
@@ -53,12 +53,12 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, onRequestQuote
       <section className="bg-white border-b border-[#e1ecd8] py-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-8 space-y-4">
-            <img src={PHOTOS.rooftopSunset} alt="Rooftop solar plant at sunset" className="w-full h-64 object-cover rounded-[1.6rem_4rem]" />
+            <img loading="lazy" src={PHOTOS.rooftopSunset} srcSet={webpSrcSet(PHOTOS.rooftopSunset)} sizes="(min-width: 1024px) 800px, 100vw" alt="Rooftop solar plant at sunset" className="w-full h-64 object-cover rounded-[1.6rem_4rem]" />
           </div>
 
           <div className="lg:col-span-4 flex lg:justify-end">
             <div className="bg-slate-50 border border-slate-200 rounded-xl p-6 flex items-center gap-4 w-full sm:w-auto">
-              <img src={PHOTOS.logo} alt={LOGO_ALT} width={1024} height={682} className="h-24 w-auto shrink-0 object-contain" />
+              <img loading="lazy" src={PHOTOS.logo} srcSet={webpSrcSet(PHOTOS.logo)} sizes="144px" alt={LOGO_ALT} width={1024} height={682} className="h-24 w-auto shrink-0 object-contain" />
               <div>
                 <p className="text-sm font-bold text-slate-900">{COMPANY_INFO.tagline}</p>
                 <p className="text-xs text-slate-600 mt-0.5">{COMPANY_INFO.subTagline}</p>
@@ -247,6 +247,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, onRequestQuote
             {!imgError ? (
               <div className="border border-slate-200 rounded-xl overflow-hidden bg-slate-50">
                 <img
+                  loading="lazy"
                   src="/photos/company-profile.jpg"
                   alt="JD Global Green Energy Private Limited brand sheet with services, CIN, GSTIN, PAN, registered address, phone numbers, and email addresses"
                   referrerPolicy="no-referrer"

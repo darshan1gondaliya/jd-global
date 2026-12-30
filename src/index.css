@@ -1,9 +1,66 @@
 @import "tailwindcss";
 
+/* System fonts scaled to the width of the web fonts, so text does not reflow when those load.
+   The first of each pair covers Windows, Apple and Linux; the "Android" one covers Roboto. */
+@font-face {
+  font-family: 'DM Sans Fallback';
+  font-weight: 400 500;
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('Arimo');
+  size-adjust: 103.4%;
+  ascent-override: 95.9%;
+  descent-override: 30.0%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'DM Sans Fallback';
+  font-weight: 600 700;
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('Arimo Bold');
+  size-adjust: 100.4%;
+  ascent-override: 98.8%;
+  descent-override: 30.9%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'DM Sans Fallback Android';
+  font-weight: 400 500;
+  src: local('Roboto'), local('Roboto-Regular');
+  size-adjust: 104.4%;
+  ascent-override: 95.0%;
+  descent-override: 29.7%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'DM Sans Fallback Android';
+  font-weight: 600 700;
+  src: local('Roboto Bold'), local('Roboto-Bold');
+  size-adjust: 106.7%;
+  ascent-override: 93.0%;
+  descent-override: 29.1%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Plus Jakarta Sans Fallback';
+  font-weight: 500 800;
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('Arimo Bold');
+  size-adjust: 100.8%;
+  ascent-override: 103.0%;
+  descent-override: 22.0%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Plus Jakarta Sans Fallback Android';
+  font-weight: 500 800;
+  src: local('Roboto Bold'), local('Roboto-Bold');
+  size-adjust: 107.1%;
+  ascent-override: 96.9%;
+  descent-override: 20.7%;
+  line-gap-override: 0%;
+}
+
 @layer base {
   :root {
-    --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-    --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+    --font-display: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', 'Plus Jakarta Sans Fallback Android', system-ui, -apple-system, sans-serif;
+    --font-sans: 'DM Sans', 'DM Sans Fallback', 'DM Sans Fallback Android', system-ui, -apple-system, sans-serif;
     --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
     --navy: #0b2a6b;
     --blue: #1646a8;

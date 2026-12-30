@@ -22,7 +22,13 @@ if (!fs.existsSync(templatePath)) {
   process.exit(1);
 }
 
-const template = fs.readFileSync(templatePath, "utf8");
+// Inline the stylesheet: it is small, and a separate request would hold back the first paint.
+const template = fs
+  .readFileSync(templatePath, "utf8")
+  .replace(/<link rel="stylesheet"[^>]*href="(\/assets\/[^"]+\.css)"[^>]*>/, (_, href) => {
+    const css = fs.readFileSync(path.join(outDir, href), "utf8");
+    return `<style>${css}</style>`;
+  });
 const serverEntry = path.join(root, "dist-ssr", "entry-server.js");
 const { render } = await import(pathToFileURL(serverEntry).href);
 

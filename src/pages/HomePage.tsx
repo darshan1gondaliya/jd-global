@@ -11,7 +11,7 @@ import { HybridArchitectureDiagramSVG } from '../components/EnergyIllustrations'
 import { GreenSwoosh } from '../components/PageHero';
 import { SolarCalculator } from '../components/SolarCalculator';
 import { OmReporting } from '../components/OmReporting';
-import { PHOTOS, PROJECT_PHOTOS, SERVICE_PHOTOS } from '../photos';
+import { HERO_MOBILE, PHOTOS, PROJECT_PHOTOS, SERVICE_PHOTOS, webpSrcSet } from '../photos';
 
 interface HomePageProps {
   onNavigate: (page: PageRoute) => void;
@@ -29,15 +29,20 @@ export const HomePage: React.FC<HomePageProps> = ({
   return (
     <div>
       <section className="relative overflow-hidden text-white">
-        <img
-          src={PHOTOS.hero}
-          alt="Solar panels and wind turbines on a green hillside at sunrise"
-          width={1600}
-          height={900}
-          fetchPriority="high"
-          decoding="async"
-          className="absolute inset-0 h-full w-full object-cover"
-        />
+        <picture>
+          <source media="(max-width: 480px)" srcSet={HERO_MOBILE} />
+          <img
+            src={PHOTOS.hero}
+            srcSet={webpSrcSet(PHOTOS.hero)}
+            sizes="(max-width: 1023px) 1024px, 100vw"
+            alt="Solar panels and wind turbines on a green hillside at sunrise"
+            width={1600}
+            height={900}
+            fetchPriority="high"
+            decoding="async"
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+        </picture>
         <div className="absolute inset-0 bg-gradient-to-r from-[#0b2a6b]/95 via-[#0b2a6b]/72 to-[#0b2a6b]/25" />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-20 pb-36">
           <p className="inline-flex items-center rounded-full border border-white/40 bg-white/10 px-4 py-1.5 text-xs font-semibold tracking-[0.14em] uppercase">
@@ -99,7 +104,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               <p className="mt-1 text-sm text-[#5b6b85]">Bankable performance life</p>
             </div>
             <div className="px-4 text-center mt-6 lg:mt-0">
-              <p className="text-3xl font-bold text-[#f7931e]">{COMPANY_INFO.shortLocation}</p>
+              <p className="text-3xl font-bold text-[#d97706]">{COMPANY_INFO.shortLocation}</p>
               <p className="mt-1 text-sm text-[#5b6b85]">Registered engineering HQ</p>
             </div>
           </div>
@@ -110,7 +115,7 @@ export const HomePage: React.FC<HomePageProps> = ({
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div className="space-y-3 max-w-2xl">
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#2ea21f]">
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#1f7a14]">
                 What We Do
               </p>
               <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#0b2a6b] text-balance">
@@ -136,11 +141,18 @@ export const HomePage: React.FC<HomePageProps> = ({
                   className="bg-white rounded-2xl overflow-hidden shadow-[0_8px_28px_#0b2a6b14] flex flex-col"
                 >
                   {photo && (
-                    <img src={photo.src} alt={photo.alt} className="h-44 w-full object-cover" />
+                    <img
+                      loading="lazy"
+                      src={photo.src}
+                      srcSet={webpSrcSet(photo.src)}
+                      sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw"
+                      alt={photo.alt}
+                      className="h-44 w-full object-cover"
+                    />
                   )}
                   <div className="space-y-4 p-6 sm:p-7 flex-1">
                     <div className="flex items-center justify-between gap-4 text-xs text-[#5b6b85] font-mono tabular-nums">
-                      <span className="font-bold text-[#2ea21f]">{service.index}. {service.shortTitle}</span>
+                      <span className="font-bold text-[#1f7a14]">{service.index}. {service.shortTitle}</span>
                       <span>{service.capacityRange}</span>
                     </div>
 
@@ -176,7 +188,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                     )}
                     <div className="flex items-center justify-between gap-3">
                       <div className="min-w-0 text-xs">
-                        <p className="font-semibold uppercase tracking-wide text-[#2ea21f]">{service.keyMetricLabel}</p>
+                        <p className="font-semibold uppercase tracking-wide text-[#1f7a14]">{service.keyMetricLabel}</p>
                         <p className="mt-1 font-mono font-semibold text-[#0b2a6b] leading-snug">
                           {service.keyMetricValue}
                         </p>
@@ -239,7 +251,14 @@ export const HomePage: React.FC<HomePageProps> = ({
                 className="bg-white border border-[#e1ecd8] rounded-2xl overflow-hidden flex flex-col justify-between shadow-[0_8px_28px_#0b2a6b10]"
               >
                 {photo && (
-                  <img src={photo.src} alt={photo.alt} className="h-48 w-full object-cover" />
+                  <img
+                    loading="lazy"
+                    src={photo.src}
+                    srcSet={webpSrcSet(photo.src)}
+                    sizes="(min-width: 1024px) 400px, 100vw"
+                    alt={photo.alt}
+                    className="h-48 w-full object-cover"
+                  />
                 )}
                 <div className="space-y-4 p-6 sm:p-7">
                   <div className="text-xs text-slate-500 flex flex-wrap items-center gap-x-2 gap-y-1">
@@ -260,13 +279,13 @@ export const HomePage: React.FC<HomePageProps> = ({
                 <div className="mx-4 mb-4 rounded-xl border border-[#d7ebc8] bg-[#f3faee] px-4 py-3 space-y-3">
                   <div className="grid grid-cols-2 gap-3 text-xs">
                     <div className="min-w-0">
-                      <p className="font-semibold uppercase tracking-wide text-[#2ea21f]">Installed Capacity</p>
+                      <p className="font-semibold uppercase tracking-wide text-[#1f7a14]">Installed Capacity</p>
                       <p className="mt-1 font-mono font-semibold text-[#0b2a6b] leading-snug">
                         {project.capacity}
                       </p>
                     </div>
                     <div className="min-w-0">
-                      <p className="font-semibold uppercase tracking-wide text-[#2ea21f]">Plant detail</p>
+                      <p className="font-semibold uppercase tracking-wide text-[#1f7a14]">Plant detail</p>
                       <p className="mt-1 font-mono font-semibold text-[#0b2a6b] leading-snug">
                         {project.annualYield}
                       </p>
@@ -343,7 +362,10 @@ export const HomePage: React.FC<HomePageProps> = ({
       {/* 6. Conversion CTA Band */}
       <section className="relative py-16 lg:py-20 text-white overflow-hidden">
         <img
+          loading="lazy"
           src={PHOTOS.band}
+          srcSet={webpSrcSet(PHOTOS.band)}
+          sizes="(max-width: 767px) 768px, 100vw"
           alt="Wide view of a solar project used behind the JD Global Green Energy quote banner"
           width={1600}
           height={700}

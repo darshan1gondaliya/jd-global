@@ -1,5 +1,16 @@
 DirectoryIndex index.html
 
+<IfModule mod_headers.c>
+  # The build puts a content hash in these names, so a changed file gets a new URL.
+  <FilesMatch "-[A-Za-z0-9_-]{8}\.(js|css|webp)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  # Fixed names: long enough to help repeat visits, short enough that a replaced photo shows up.
+  <FilesMatch "\.(jpe?g|png)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+</IfModule>
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /

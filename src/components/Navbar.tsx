@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { COMPANY_INFO, PageRoute, phoneHref, whatsappHref } from '../data/companyData';
 import { WhatsAppIcon } from './WhatsAppIcon';
-import { LOGO_ALT, PHOTOS } from '../photos';
+import { LOGO_ALT, PHOTOS, webpSrcSet } from '../photos';
 import { pathFromPage } from '../routes';
 
 interface NavbarProps {
@@ -64,6 +64,8 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
         >
           <img
             src={PHOTOS.logo}
+            srcSet={webpSrcSet(PHOTOS.logo)}
+            sizes="102px"
             alt={LOGO_ALT}
             width={1024}
             height={682}
@@ -88,8 +90,8 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
                 aria-current={isActive ? 'page' : undefined}
                 className={`relative py-2 text-sm lg:text-base font-semibold tracking-wide transition-colors whitespace-nowrap shrink-0 ${
                   isActive
-                    ? 'text-[#2ea21f]'
-                    : 'text-[#0b2a6b] hover:text-[#2ea21f]'
+                    ? 'text-[#1f7a14]'
+                    : 'text-[#0b2a6b] hover:text-[#1f7a14]'
                 }`}
               >
                 {item.label}

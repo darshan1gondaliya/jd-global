@@ -17,6 +17,31 @@ export const PHOTOS = {
   logoTransparent: '/photos/jd-global-green-energy-logo-transparent.png',
 } as const;
 
+// WebP copies of public/photos, named <photo>-<width>.webp. The pages show these, so when a
+// photo in public/photos is replaced, its copies in src/webp must be replaced too.
+const WEBP = import.meta.glob<string>('./webp/*.webp', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+});
+
+const SRC_SETS: Record<string, string> = {};
+for (const [file, url] of Object.entries(WEBP)) {
+  const match = file.match(/([^/]+)-(\d+)\.webp$/);
+  if (match) {
+    const [, name, width] = match;
+    SRC_SETS[name] = `${SRC_SETS[name] ? `${SRC_SETS[name]}, ` : ''}${url} ${width}w`;
+  }
+}
+
+/** Resized WebP candidates for a PHOTOS path, for use as an <img> srcSet. */
+export function webpSrcSet(src: string): string | undefined {
+  return SRC_SETS[src.replace(/^.*\//, '').replace(/\.\w+$/, '')];
+}
+
+/** Centre square of the hero photo: all that a phone-shaped hero shows of it. */
+export const HERO_MOBILE = WEBP['./webp/hero-solar-wind-mobile.webp'];
+
 export const LOGO_ALT =
   'JD Global Green Energy Private Limited logo with a globe, solar panel, wind turbines, and sun';
 

@@ -1,4 +1,5 @@
 import React from 'react';
+import { webpSrcSet } from '../photos';
 
 interface PageHeroProps {
   eyebrow: string;
@@ -41,9 +42,12 @@ export const PageHero: React.FC<PageHeroProps> = ({
   <section className="relative overflow-hidden text-white">
     <img
       src={image}
+      srcSet={webpSrcSet(image)}
+      sizes="(max-width: 767px) 640px, 100vw"
       alt={imageAlt}
       width={1600}
       height={900}
+      fetchPriority="high"
       decoding="async"
       className="absolute inset-0 h-full w-full object-cover"
     />

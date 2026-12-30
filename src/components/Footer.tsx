@@ -1,7 +1,7 @@
 import React from 'react';
 import { Facebook, Instagram, Linkedin, Youtube } from 'lucide-react';
 import { COMPANY_INFO, PageRoute, phoneHref, whatsappHref } from '../data/companyData';
-import { LOGO_ALT, PHOTOS } from '../photos';
+import { LOGO_ALT, PHOTOS, webpSrcSet } from '../photos';
 import { WhatsAppIcon } from './WhatsAppIcon';
 import { pathFromPage } from '../routes';
 
@@ -25,7 +25,10 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenLegal }) => {
           {/* Brand & Registered HQ */}
           <div className="lg:col-span-5 space-y-4">
             <img
+              loading="lazy"
               src={PHOTOS.logoTransparent}
+              srcSet={webpSrcSet(PHOTOS.logoTransparent)}
+              sizes="192px"
               alt={LOGO_ALT}
               width={1024}
               height={683}

@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { ArrowRight, X } from 'lucide-react';
 import { ProjectCase, PROJECTS_DATA } from '../data/companyData';
 import { PageHero } from '../components/PageHero';
-import { PHOTOS, PROJECT_PHOTOS } from '../photos';
+import { PHOTOS, PROJECT_PHOTOS, webpSrcSet } from '../photos';
 
 type CategoryFilter = 'All' | ProjectCase['category'];
 
@@ -79,7 +79,10 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onRequestQuote }) =>
               >
                 {PROJECT_PHOTOS[project.id] && (
                   <img
+                    loading="lazy"
                     src={PROJECT_PHOTOS[project.id].src}
+                    srcSet={webpSrcSet(PROJECT_PHOTOS[project.id].src)}
+                    sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw"
                     alt={PROJECT_PHOTOS[project.id].alt}
                     className="h-44 w-full object-cover"
                   />
@@ -103,13 +106,13 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onRequestQuote }) =>
                 <div className="mx-4 mb-4 rounded-xl border border-[#d7ebc8] bg-[#f3faee] px-4 py-3 space-y-3">
                   <div className="grid grid-cols-2 gap-3 text-xs">
                     <div className="min-w-0">
-                      <p className="font-semibold uppercase tracking-wide text-[#2ea21f]">Capacity</p>
+                      <p className="font-semibold uppercase tracking-wide text-[#1f7a14]">Capacity</p>
                       <p className="mt-1 font-mono font-semibold text-[#0b2a6b] leading-snug">
                         {project.capacity}
                       </p>
                     </div>
                     <div className="min-w-0">
-                      <p className="font-semibold uppercase tracking-wide text-[#2ea21f]">Plant detail</p>
+                      <p className="font-semibold uppercase tracking-wide text-[#1f7a14]">Plant detail</p>
                       <p className="mt-1 font-mono font-semibold text-[#0b2a6b] leading-snug">
                         {project.annualYield}
                       </p>

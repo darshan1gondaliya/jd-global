@@ -51,7 +51,7 @@ export const OmReporting: React.FC = () => {
                 <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#eef8e6] text-[#0b2a6b]">
                   <Icon className="w-4 h-4" aria-hidden="true" />
                 </span>
-                <span className="text-xs font-mono text-slate-400">0{index + 1}</span>
+                <span className="text-xs font-mono text-slate-500">0{index + 1}</span>
               </div>
               <p className="mt-3 text-base font-bold text-[#0b2a6b]">{item.period}</p>
             </li>
