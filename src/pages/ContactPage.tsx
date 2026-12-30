@@ -133,8 +133,8 @@ export const ContactPage: React.FC<ContactPageProps> = ({ prefillNote = '' }) =>
         eyebrow="Engineering & Commercial Desk"
         title="Request a project proposal or site feasibility survey"
         lede="Connect directly with our Rajkot engineering team for Solar EPC proposals, IPP Open Access tariffs, BESS sizing, or O&M fleet audits."
-        image={PHOTOS.rooftop}
-        imageAlt="Industrial rooftop solar installation by JD Global Green Energy"
+        image={PHOTOS.rooftopSunset}
+        imageAlt="Rooftop solar plant at sunset"
       />
 
       {/* Main Content */}
@@ -152,7 +152,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ prefillNote = '' }) =>
                 </h2>
                 <p className="mt-1 text-sm text-slate-600">
                   Director: {COMPANY_INFO.director.name}
-                  <span className="text-slate-400"> · </span>
+                  <span className="text-slate-500"> · </span>
                   GSTIN {COMPANY_INFO.registration.gstin}
                 </p>
               </div>
@@ -162,12 +162,12 @@ export const ContactPage: React.FC<ContactPageProps> = ({ prefillNote = '' }) =>
                   <Phone className="w-5 h-5 text-[#0B3B78] shrink-0 mt-0.5" />
                   <div className="space-y-1">
                     <p className="text-xs font-semibold text-slate-500">Phone Lines</p>
-                    <div className="flex flex-col gap-1 text-sm font-semibold">
+                    <div className="flex flex-col text-sm font-semibold">
                       {COMPANY_INFO.contacts.map((contact) => (
                         <a
                           key={contact.phone}
                           href={phoneHref(contact.phone)}
-                          className="text-slate-900 hover:text-[#0B3B78] transition-colors"
+                          className="py-1.5 text-slate-900 hover:text-[#0B3B78] transition-colors"
                         >
                           <span className="font-sans font-medium text-slate-600">{contact.name}</span>{' '}
                           <span className="font-mono tabular-nums">{contact.phone}</span>
@@ -178,7 +178,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ prefillNote = '' }) =>
                       href={whatsappHref()}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-2 inline-flex items-center gap-2 rounded-full bg-[#25D366] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#1ebe5d]"
+                      className="mt-2 inline-flex items-center gap-2 rounded-full bg-[#1f7a14] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#186110]"
                     >
                       <WhatsAppIcon className="w-4 h-4" />
                       WhatsApp {COMPANY_INFO.whatsapp}
@@ -190,17 +190,17 @@ export const ContactPage: React.FC<ContactPageProps> = ({ prefillNote = '' }) =>
                   <Mail className="w-5 h-5 text-[#0B3B78] shrink-0 mt-0.5" />
                   <div className="space-y-1 text-sm">
                     <p className="text-xs font-semibold text-slate-500">Official Email Desks</p>
-                    <div className="flex flex-col gap-1">
+                    <div className="flex flex-col">
                       <a
                         href={`mailto:${COMPANY_INFO.emails.general}`}
-                        className="font-semibold text-slate-900 hover:text-[#0B3B78] transition-colors"
+                        className="py-1.5 font-semibold text-slate-900 hover:text-[#0B3B78] transition-colors"
                       >
                         {COMPANY_INFO.emails.general}{' '}
                         <span className="font-normal text-xs text-slate-500">(EPC &amp; General)</span>
                       </a>
                       <a
                         href={`mailto:${COMPANY_INFO.emails.operations}`}
-                        className="font-semibold text-slate-900 hover:text-[#0B3B78] transition-colors"
+                        className="py-1.5 font-semibold text-slate-900 hover:text-[#0B3B78] transition-colors"
                       >
                         {COMPANY_INFO.emails.operations}{' '}
                         <span className="font-normal text-xs text-slate-500">(O&amp;M Support)</span>
@@ -219,7 +219,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ prefillNote = '' }) =>
                     <button
                       type="button"
                       onClick={handleCopyAddress}
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0B3B78] hover:text-emerald-700 cursor-pointer"
+                      className="-my-2 py-3 inline-flex items-center gap-1.5 text-xs font-semibold text-[#0B3B78] hover:text-emerald-700 cursor-pointer"
                     >
                       {copiedAddress ? (
                         <>
@@ -241,7 +241,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ prefillNote = '' }) =>
           </div>
 
           {/* Right: Validated Quote Request Form */}
-          <div ref={cardRef} className="scroll-mt-40 lg:col-span-7 bg-white border border-slate-200 rounded-xl p-6 sm:p-8 lg:p-10">
+          <div ref={cardRef} className="scroll-mt-24 md:scroll-mt-40 lg:col-span-7 bg-white border border-slate-200 rounded-xl p-6 sm:p-8 lg:p-10">
             {submitted ? (
               <div className="space-y-6">
                 <div className="space-y-2">
@@ -338,6 +338,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ prefillNote = '' }) =>
                 </div>
               </div>
             ) : (
+              /* Fields are 16px below lg because iPhones zoom the page in on anything smaller. */
               <form onSubmit={handleSubmit} noValidate className="space-y-6">
                 <div className="space-y-1">
                   <p className="text-xs font-bold uppercase tracking-wider text-emerald-700">
@@ -359,10 +360,11 @@ export const ContactPage: React.FC<ContactPageProps> = ({ prefillNote = '' }) =>
                     <input
                       id="fullName"
                       type="text"
+                      autoComplete="name"
                       value={form.fullName}
                       onChange={(e) => setForm({ ...form, fullName: e.target.value })}
                       placeholder="e.g. Rajeshbhai Patel"
-                      className="w-full px-3.5 py-2.5 min-h-[44px] bg-white border border-slate-300 rounded-lg text-sm text-slate-900 focus:outline-none focus:border-[#0B3B78] focus:ring-2 focus:ring-[#0B3B78]/20"
+                      className="w-full px-3.5 py-2.5 min-h-[44px] bg-white border border-slate-300 rounded-lg text-base lg:text-sm text-slate-900 focus:outline-none focus:border-[#0B3B78] focus:ring-2 focus:ring-[#0B3B78]/20"
                     />
                     {errors.fullName && (
                       <p className="mt-1 text-xs font-medium text-red-600">{errors.fullName}</p>
@@ -376,10 +378,11 @@ export const ContactPage: React.FC<ContactPageProps> = ({ prefillNote = '' }) =>
                     <input
                       id="company"
                       type="text"
+                      autoComplete="organization"
                       value={form.company}
                       onChange={(e) => setForm({ ...form, company: e.target.value })}
                       placeholder="e.g. Precision Castings Pvt. Ltd."
-                      className="w-full px-3.5 py-2.5 min-h-[44px] bg-white border border-slate-300 rounded-lg text-sm text-slate-900 focus:outline-none focus:border-[#0B3B78] focus:ring-2 focus:ring-[#0B3B78]/20"
+                      className="w-full px-3.5 py-2.5 min-h-[44px] bg-white border border-slate-300 rounded-lg text-base lg:text-sm text-slate-900 focus:outline-none focus:border-[#0B3B78] focus:ring-2 focus:ring-[#0B3B78]/20"
                     />
                   </div>
 
@@ -390,10 +393,11 @@ export const ContactPage: React.FC<ContactPageProps> = ({ prefillNote = '' }) =>
                     <input
                       id="email"
                       type="email"
+                      autoComplete="email"
                       value={form.email}
                       onChange={(e) => setForm({ ...form, email: e.target.value })}
                       placeholder="name@company.com"
-                      className="w-full px-3.5 py-2.5 min-h-[44px] bg-white border border-slate-300 rounded-lg text-sm text-slate-900 focus:outline-none focus:border-[#0B3B78] focus:ring-2 focus:ring-[#0B3B78]/20"
+                      className="w-full px-3.5 py-2.5 min-h-[44px] bg-white border border-slate-300 rounded-lg text-base lg:text-sm text-slate-900 focus:outline-none focus:border-[#0B3B78] focus:ring-2 focus:ring-[#0B3B78]/20"
                     />
                     {errors.email && (
                       <p className="mt-1 text-xs font-medium text-red-600">{errors.email}</p>
@@ -407,10 +411,11 @@ export const ContactPage: React.FC<ContactPageProps> = ({ prefillNote = '' }) =>
                     <input
                       id="phone"
                       type="tel"
+                      autoComplete="tel"
                       value={form.phone}
                       onChange={(e) => setForm({ ...form, phone: e.target.value })}
                       placeholder="+91 98XXXXXXXX"
-                      className="w-full px-3.5 py-2.5 min-h-[44px] bg-white border border-slate-300 rounded-lg text-sm text-slate-900 font-mono tabular-nums focus:outline-none focus:border-[#0B3B78] focus:ring-2 focus:ring-[#0B3B78]/20"
+                      className="w-full px-3.5 py-2.5 min-h-[44px] bg-white border border-slate-300 rounded-lg text-base lg:text-sm text-slate-900 font-mono tabular-nums focus:outline-none focus:border-[#0B3B78] focus:ring-2 focus:ring-[#0B3B78]/20"
                     />
                     {errors.phone && (
                       <p className="mt-1 text-xs font-medium text-red-600">{errors.phone}</p>
@@ -425,7 +430,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ prefillNote = '' }) =>
                       id="service"
                       value={form.service}
                       onChange={(e) => setForm({ ...form, service: e.target.value })}
-                      className="w-full px-3.5 py-2.5 min-h-[44px] bg-white border border-slate-300 rounded-lg text-sm text-slate-900 focus:outline-none focus:border-[#0B3B78] focus:ring-2 focus:ring-[#0B3B78]/20"
+                      className="w-full px-3.5 py-2.5 min-h-[44px] bg-white border border-slate-300 rounded-lg text-base lg:text-sm text-slate-900 focus:outline-none focus:border-[#0B3B78] focus:ring-2 focus:ring-[#0B3B78]/20"
                     >
                       {SERVICES_DATA.map((s) => (
                         <option key={s.id} value={s.title}>
@@ -443,7 +448,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ prefillNote = '' }) =>
                       id="capacity"
                       value={form.capacity}
                       onChange={(e) => setForm({ ...form, capacity: e.target.value })}
-                      className="w-full px-3.5 py-2.5 min-h-[44px] bg-white border border-slate-300 rounded-lg text-sm text-slate-900 focus:outline-none focus:border-[#0B3B78] focus:ring-2 focus:ring-[#0B3B78]/20"
+                      className="w-full px-3.5 py-2.5 min-h-[44px] bg-white border border-slate-300 rounded-lg text-base lg:text-sm text-slate-900 focus:outline-none focus:border-[#0B3B78] focus:ring-2 focus:ring-[#0B3B78]/20"
                     >
                       <option value="100 kWp – 500 kWp">100 kWp – 500 kWp</option>
                       <option value="500 kWp – 2 MWp">500 kWp – 2 MWp</option>
@@ -464,7 +469,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ prefillNote = '' }) =>
                     value={form.location}
                     onChange={(e) => setForm({ ...form, location: e.target.value })}
                     placeholder="e.g. Shapar Veraval GIDC, Rajkot, Gujarat"
-                    className="w-full px-3.5 py-2.5 min-h-[44px] bg-white border border-slate-300 rounded-lg text-sm text-slate-900 focus:outline-none focus:border-[#0B3B78] focus:ring-2 focus:ring-[#0B3B78]/20"
+                    className="w-full px-3.5 py-2.5 min-h-[44px] bg-white border border-slate-300 rounded-lg text-base lg:text-sm text-slate-900 focus:outline-none focus:border-[#0B3B78] focus:ring-2 focus:ring-[#0B3B78]/20"
                   />
                 </div>
 
@@ -478,7 +483,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ prefillNote = '' }) =>
                     value={form.message}
                     onChange={(e) => setForm({ ...form, message: e.target.value })}
                     placeholder="Share roof/land availability, sanctioned HT/LT contract demand (kVA/MVA), or O&M plant capacity..."
-                    className="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-lg text-sm text-slate-900 focus:outline-none focus:border-[#0B3B78] focus:ring-2 focus:ring-[#0B3B78]/20"
+                    className="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-lg text-base lg:text-sm text-slate-900 focus:outline-none focus:border-[#0B3B78] focus:ring-2 focus:ring-[#0B3B78]/20"
                   />
                   {errors.message && (
                     <p className="mt-1 text-xs font-medium text-red-600">{errors.message}</p>

@@ -72,7 +72,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenLegal }) => {
           {/* Navigation */}
           <div className="lg:col-span-3 space-y-4">
             <h3 className="text-sm font-bold uppercase tracking-wider text-[#7ac943]">Company</h3>
-            <ul className="space-y-2.5 text-sm">
+            <ul className="text-sm">
               {(
                 [
                   { id: 'home', label: 'Home' },
@@ -89,7 +89,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenLegal }) => {
                       e.preventDefault();
                       onNavigate(link.id);
                     }}
-                    className="text-white hover:text-[#f7931e] transition-colors"
+                    className="inline-block py-1.5 text-white hover:text-[#f7931e] transition-colors"
                   >
                     {link.label}
                   </a>
@@ -104,12 +104,12 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenLegal }) => {
             <div className="space-y-2.5 text-sm">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wider text-[#f7931e]">Phone</p>
-                <div className="flex flex-col gap-1.5">
+                <div className="flex flex-col">
                   {COMPANY_INFO.contacts.map((contact) => (
                     <a
                       key={contact.phone}
                       href={phoneHref(contact.phone)}
-                      className="text-white hover:text-[#7ac943] transition-colors"
+                      className="py-1.5 text-white hover:text-[#7ac943] transition-colors"
                     >
                       <span className="text-[#d5e0f5]">{contact.name}</span>{' '}
                       <span className="tabular-nums">{contact.phone}</span>
@@ -120,7 +120,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenLegal }) => {
                   href={whatsappHref()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-1 inline-flex items-center gap-1.5 font-semibold text-[#25D366] hover:text-white"
+                  className="py-1.5 inline-flex items-center gap-1.5 font-semibold text-[#25D366] hover:text-white"
                 >
                   <WhatsAppIcon className="w-4 h-4" />
                   Chat on WhatsApp
@@ -128,16 +128,16 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenLegal }) => {
               </div>
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wider text-[#f7931e]">Email</p>
-                <div className="flex flex-col gap-1">
+                <div className="flex flex-col">
                   <a
                     href={`mailto:${COMPANY_INFO.emails.general}`}
-                    className="text-white hover:text-[#7ac943] transition-colors"
+                    className="py-1.5 text-white hover:text-[#7ac943] transition-colors"
                   >
                     {COMPANY_INFO.emails.general}
                   </a>
                   <a
                     href={`mailto:${COMPANY_INFO.emails.operations}`}
-                    className="text-white hover:text-[#7ac943] transition-colors"
+                    className="py-1.5 text-white hover:text-[#7ac943] transition-colors"
                   >
                     {COMPANY_INFO.emails.operations}
                   </a>
@@ -160,14 +160,14 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenLegal }) => {
             <button
               type="button"
               onClick={() => onOpenLegal('privacy')}
-              className="text-white hover:text-[#f7931e] transition-colors cursor-pointer"
+              className="-my-3 py-3 text-white hover:text-[#f7931e] transition-colors cursor-pointer"
             >
               Privacy Policy
             </button>
             <button
               type="button"
               onClick={() => onOpenLegal('terms')}
-              className="text-white hover:text-[#f7931e] transition-colors cursor-pointer"
+              className="-my-3 py-3 text-white hover:text-[#f7931e] transition-colors cursor-pointer"
             >
               Terms &amp; Compliance
             </button>
@@ -175,7 +175,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenLegal }) => {
               href="https://www.jdglobalgreen.com"
               target="_blank"
               rel="noreferrer"
-              className="text-white hover:text-[#f7931e] transition-colors"
+              className="-my-3 py-3 text-white hover:text-[#f7931e] transition-colors"
             >
               {COMPANY_INFO.website}
             </a>

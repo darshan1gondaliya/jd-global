@@ -11,8 +11,9 @@ export function pageFromPath(pathname: string): PageRoute {
   return 'home';
 }
 
+/** Ends in a slash because the pages are served as folders; without it the server redirects. */
 export function pathFromPage(page: PageRoute): string {
-  return page === 'home' ? '/' : `/${page}`;
+  return PAGE_META[page].path;
 }
 
 export interface PageMeta {
@@ -44,7 +45,7 @@ export const PAGE_META: Record<PageRoute, PageMeta> = {
     keywords: 'Solar EPC, IPP power purchase, solar O&M, BESS storage, wind hybrid, rooftop solar Gujarat',
     image: `${SITE_ORIGIN}/photos/solar-farm.jpg`,
     imageAlt: 'Utility-scale solar farm engineered by JD Global Green Energy in Gujarat',
-    path: '/services',
+    path: '/services/',
   },
   projects: {
     title: 'Solar O&M References | JD Global Green Energy',
@@ -53,7 +54,7 @@ export const PAGE_META: Record<PageRoute, PageMeta> = {
     keywords: 'solar O&M portfolio, ground-mounted solar maintenance, JD Global Green Energy',
     image: `${SITE_ORIGIN}/photos/aerial-solar.jpg`,
     imageAlt: 'Aerial view of a utility-scale solar park delivered by JD Global Green Energy',
-    path: '/projects',
+    path: '/projects/',
   },
   about: {
     title: 'About JD Global Green Energy Private Limited | Rajkot, Gujarat',
@@ -62,7 +63,7 @@ export const PAGE_META: Record<PageRoute, PageMeta> = {
     keywords: 'JD Global Green Energy about, Dharmesh Desani, Rajkot renewable company, GSTIN 24AAHCJ7387H1Z6',
     image: `${SITE_ORIGIN}/photos/engineers.jpg`,
     imageAlt: 'Engineers at a JD Global Green Energy renewable power site',
-    path: '/about',
+    path: '/about/',
   },
   contact: {
     title: 'Contact & Free Quote | JD Global Green Energy, Rajkot',
@@ -71,10 +72,10 @@ export const PAGE_META: Record<PageRoute, PageMeta> = {
     keywords: 'solar quote Rajkot, JD Global Green Energy contact, info@jdglobalgreen.com',
     image: `${SITE_ORIGIN}/photos/rooftop-sunset.jpg`,
     imageAlt: 'Industrial rooftop solar plant at sunset in Rajkot, Gujarat',
-    path: '/contact',
+    path: '/contact/',
   },
 };
 
 export function canonicalUrl(page: PageRoute): string {
-  return `${SITE_ORIGIN}${PAGE_META[page].path === '/' ? '' : PAGE_META[page].path}`;
+  return `${SITE_ORIGIN}${pathFromPage(page)}`;
 }

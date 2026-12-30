@@ -1,19 +1,14 @@
-import React, { useMemo, useState } from 'react';
+import React, { useCallback, useMemo, useState } from 'react';
 import { ArrowRight, X } from 'lucide-react';
 import { ProjectCase, PROJECTS_DATA } from '../data/companyData';
 import { PageHero } from '../components/PageHero';
+import { useDialog } from '../components/useDialog';
 import { PHOTOS, PROJECT_PHOTOS, webpSrcSet } from '../photos';
 
 type CategoryFilter = 'All' | ProjectCase['category'];
 
-const CATEGORIES: CategoryFilter[] = [
-  'All',
-  'Solar EPC',
-  'Wind & Hybrid',
-  'BESS',
-  'IPP',
-  'O&M',
-];
+// Only disciplines that have projects, so no button leads to an empty list.
+const CATEGORIES: CategoryFilter[] = ['All', ...new Set(PROJECTS_DATA.map((p) => p.category))];
 
 interface ProjectsPageProps {
   onRequestQuote: (prefillNote?: string) => void;
@@ -22,6 +17,9 @@ interface ProjectsPageProps {
 export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onRequestQuote }) => {
   const [activeFilter, setActiveFilter] = useState<CategoryFilter>('All');
   const [selectedProject, setSelectedProject] = useState<ProjectCase | null>(null);
+
+  const closeProject = useCallback(() => setSelectedProject(null), []);
+  const dialogRef = useDialog(selectedProject !== null, closeProject);
 
   const filteredProjects = useMemo(() => {
     if (activeFilter === 'All') return PROJECTS_DATA;
@@ -37,36 +35,39 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onRequestQuote }) =>
         image={PHOTOS.aerial}
         imageAlt="Illustrative aerial view of a ground-mounted solar plant"
       />
-      <section className="bg-white border-b border-[#e1ecd8] py-8">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+      {/* With a single discipline there is nothing to filter: it would match "All". */}
+      {CATEGORIES.length > 2 && (
+        <section className="bg-white border-b border-[#e1ecd8] py-8">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
 
-          <div
-            role="tablist"
-            aria-label="Filter projects by discipline"
-            className="inline-flex flex-wrap gap-1.5 p-1.5 bg-slate-100 rounded-xl"
-          >
-            {CATEGORIES.map((category) => {
-              const active = activeFilter === category;
-              return (
-                <button
-                  key={category}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => setActiveFilter(category)}
-                  className={`px-4 py-2 text-sm font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer min-h-[40px] ${
-                    active
-                      ? 'bg-[#0B3B78] text-white shadow-sm'
-                      : 'text-slate-600 hover:text-slate-900 hover:bg-white/70'
-                  }`}
-                >
-                  {category}
-                </button>
-              );
-            })}
+            <div
+              role="tablist"
+              aria-label="Filter projects by discipline"
+              className="inline-flex flex-wrap gap-1.5 p-1.5 bg-slate-100 rounded-xl"
+            >
+              {CATEGORIES.map((category) => {
+                const active = activeFilter === category;
+                return (
+                  <button
+                    key={category}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => setActiveFilter(category)}
+                    className={`px-4 py-2 text-sm font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer min-h-[40px] ${
+                      active
+                        ? 'bg-[#0B3B78] text-white shadow-sm'
+                        : 'text-slate-600 hover:text-slate-900 hover:bg-white/70'
+                    }`}
+                  >
+                    {category}
+                  </button>
+                );
+              })}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* Portfolio Grid */}
       <section className="py-12 lg:py-16">
@@ -126,7 +127,7 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onRequestQuote }) =>
                     <button
                       type="button"
                       onClick={() => setSelectedProject(project)}
-                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B3B78] hover:text-emerald-700 transition-colors cursor-pointer whitespace-nowrap"
+                      className="-my-3 py-3 inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B3B78] hover:text-emerald-700 transition-colors cursor-pointer whitespace-nowrap"
                     >
                       <span>Technical Specs</span>
                       <ArrowRight className="w-4 h-4" />
@@ -136,20 +137,19 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onRequestQuote }) =>
               </article>
             ))}
           </div>
-          {filteredProjects.length === 0 && (
-            <p className="text-sm text-slate-600">No O&amp;M references in this category.</p>
-          )}
         </div>
       </section>
 
       {/* Technical Specification Modal */}
       {selectedProject && (
         <div
-          className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4"
+          ref={dialogRef}
+          tabIndex={-1}
+          className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4 outline-none"
           role="dialog"
           aria-modal="true"
           aria-labelledby="project-modal-title"
-          onClick={() => setSelectedProject(null)}
+          onClick={closeProject}
         >
           <div
             className="bg-white border border-slate-200 rounded-xl max-w-2xl w-full p-6 sm:p-8 space-y-6 shadow-2xl max-h-[90vh] overflow-y-auto"
@@ -166,9 +166,9 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onRequestQuote }) =>
               </div>
               <button
                 type="button"
-                onClick={() => setSelectedProject(null)}
+                onClick={closeProject}
                 aria-label="Close technical specifications"
-                className="p-2 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 cursor-pointer"
+                className="p-3 -m-1 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -233,7 +233,7 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onRequestQuote }) =>
             <div className="pt-2 flex flex-wrap items-center justify-end gap-3">
               <button
                 type="button"
-                onClick={() => setSelectedProject(null)}
+                onClick={closeProject}
                 className="px-4 py-2.5 min-h-[40px] text-sm font-semibold text-slate-700 hover:text-slate-900 cursor-pointer"
               >
                 Close

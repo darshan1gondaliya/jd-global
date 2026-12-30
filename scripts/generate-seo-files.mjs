@@ -13,10 +13,10 @@ const siteUrl = (process.env.VITE_SITE_URL ?? "https://www.jdglobalgreen.com").r
 
 const routes = [
   { path: "/", changefreq: "weekly", priority: "1.0" },
-  { path: "/services", changefreq: "monthly", priority: "0.8" },
-  { path: "/projects", changefreq: "monthly", priority: "0.8" },
-  { path: "/about", changefreq: "monthly", priority: "0.8" },
-  { path: "/contact", changefreq: "monthly", priority: "0.7" },
+  { path: "/services/", changefreq: "monthly", priority: "0.8" },
+  { path: "/projects/", changefreq: "monthly", priority: "0.8" },
+  { path: "/about/", changefreq: "monthly", priority: "0.8" },
+  { path: "/contact/", changefreq: "monthly", priority: "0.7" },
 ];
 
 const lastmod = new Date().toISOString().slice(0, 10);
@@ -24,7 +24,7 @@ const lastmod = new Date().toISOString().slice(0, 10);
 const urlEntries = routes
   .map(
     ({ path: routePath, changefreq, priority }) => `  <url>
-    <loc>${siteUrl}${routePath === "/" ? "/" : routePath}</loc>
+    <loc>${siteUrl}${routePath}</loc>
     <lastmod>${lastmod}</lastmod>
     <changefreq>${changefreq}</changefreq>
     <priority>${priority}</priority>
@@ -62,10 +62,10 @@ const llms = `# JD Global Green Energy Private Limited
 ## Pages
 
 - [Home](${siteUrl}/): Company overview and solar, wind, hybrid, and storage services.
-- [Services](${siteUrl}/services): Solar EPC, IPP, O&M, BESS, and wind-solar hybrid services.
-- [Projects](${siteUrl}/projects): Solar O&M references, with the company name and site location from each work record.
-- [About](${siteUrl}/about): Company profile, director, and statutory registrations.
-- [Contact](${siteUrl}/contact): Quote requests and contact details.
+- [Services](${siteUrl}/services/): Solar EPC, IPP, O&M, BESS, and wind-solar hybrid services.
+- [Projects](${siteUrl}/projects/): Solar O&M references, with the company name and site location from each work record.
+- [About](${siteUrl}/about/): Company profile, director, and statutory registrations.
+- [Contact](${siteUrl}/contact/): Quote requests and contact details.
 
 ## Optional
 

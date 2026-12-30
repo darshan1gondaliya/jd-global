@@ -1,7 +1,7 @@
 import React from 'react';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { ENGINEERING_WORKFLOW, SERVICES_DATA } from '../data/companyData';
-import { HybridArchitectureDiagramSVG } from '../components/EnergyIllustrations';
+import { HybridArchitectureCompactSVG, HybridArchitectureDiagramSVG } from '../components/EnergyIllustrations';
 import { PageHero } from '../components/PageHero';
 import { PHOTOS } from '../photos';
 import { OmReporting } from '../components/OmReporting';
@@ -148,7 +148,8 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                 <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-3">
                   System Integration Topology
                 </p>
-                <HybridArchitectureDiagramSVG className="w-full h-auto rounded-xl border border-slate-800" />
+                <HybridArchitectureCompactSVG className="sm:hidden w-full h-auto rounded-xl border border-slate-800" />
+                <HybridArchitectureDiagramSVG className="max-sm:hidden w-full h-auto rounded-xl border border-slate-800" />
               </div>
             ) : null}
           </div>
@@ -167,9 +168,10 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
             </p>
           </div>
 
+          {/* Below md each row becomes a labelled card, so nothing is cut off at the side. */}
           <div className="bg-white border border-slate-200 rounded-xl overflow-x-auto">
-            <table className="w-full text-left border-collapse min-w-[720px]">
-              <thead>
+            <table className="max-md:block w-full text-left border-collapse md:min-w-[720px]">
+              <thead className="max-md:hidden">
                 <tr className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-600">
                   <th className="py-4 px-5">Vertical</th>
                   <th className="py-4 px-5">Capacity Range</th>
@@ -178,29 +180,32 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                   <th className="py-4 px-5 text-right">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-200 text-sm">
+              <tbody className="max-md:block divide-y divide-slate-200 text-sm">
                 {SERVICES_DATA.map((service) => (
-                  <tr key={service.id} className="hover:bg-slate-50/70 transition-colors">
-                    <td className="py-4 px-5 font-semibold text-slate-900">
+                  <tr key={service.id} className="max-md:block max-md:p-5 hover:bg-slate-50/70 transition-colors">
+                    <td className="max-md:block max-md:px-0 max-md:pt-0 max-md:pb-2 max-md:text-base py-4 px-5 font-semibold text-slate-900">
                       {service.index}. {service.title}
                     </td>
-                    <td className="py-4 px-5 font-mono text-slate-700 tabular-nums">
+                    <td className="max-md:flex max-md:justify-between max-md:gap-4 max-md:text-right max-md:px-0 max-md:py-1 py-4 px-5 font-mono text-slate-700 tabular-nums">
+                      <span className="md:hidden shrink-0 font-sans font-normal text-slate-500">Capacity</span>
                       {service.capacityRange}
                     </td>
-                    <td className="py-4 px-5 font-mono text-slate-700 tabular-nums">
+                    <td className="max-md:flex max-md:justify-between max-md:gap-4 max-md:text-right max-md:px-0 max-md:py-1 py-4 px-5 font-mono text-slate-700 tabular-nums">
+                      <span className="md:hidden shrink-0 font-sans font-normal text-slate-500">Timeline</span>
                       {service.typicalTimeline}
                     </td>
-                    <td className="py-4 px-5 font-mono font-semibold text-emerald-700 tabular-nums">
+                    <td className="max-md:flex max-md:justify-between max-md:gap-4 max-md:text-right max-md:px-0 max-md:py-1 py-4 px-5 font-mono font-semibold text-emerald-700 tabular-nums">
+                      <span className="md:hidden shrink-0 font-sans font-normal text-slate-500">Benchmark</span>
                       {service.keyMetricValue}
                     </td>
-                    <td className="py-4 px-5 text-right">
+                    <td className="max-md:block max-md:px-0 max-md:pt-3 max-md:pb-0 py-4 px-5 text-right">
                       <button
                         type="button"
                         onClick={() => {
                           onSelectService(service.id);
                           window.scrollTo({ top: 0, behavior: 'smooth' });
                         }}
-                        className="text-sm font-semibold text-[#0B3B78] hover:text-emerald-700 cursor-pointer"
+                        className="max-md:w-full max-md:min-h-[44px] max-md:rounded-lg max-md:border max-md:border-slate-300 md:-my-3 md:py-3 text-sm font-semibold text-[#0B3B78] hover:text-emerald-700 cursor-pointer"
                       >
                         Inspect
                       </button>

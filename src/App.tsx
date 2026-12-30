@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { X } from 'lucide-react';
 import { COMPANY_INFO, PageRoute, SERVICES_DATA, whatsappHref } from './data/companyData';
 import { WhatsAppIcon } from './components/WhatsAppIcon';
+import { useDialog } from './components/useDialog';
 import { canonicalUrl, PAGE_META, pageFromPath, pathFromPage, VALID_PAGES } from './routes';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
@@ -16,6 +17,8 @@ export default function App({ url = '/' }: { url?: string }) {
   const [selectedServiceId, setSelectedServiceId] = useState<string>(SERVICES_DATA[0].id);
   const [quotePrefill, setQuotePrefill] = useState<string>('');
   const [legalModal, setLegalModal] = useState<'privacy' | 'terms' | null>(null);
+  const closeLegal = useCallback(() => setLegalModal(null), []);
+  const legalRef = useDialog(legalModal !== null, closeLegal);
 
   useEffect(() => {
     const meta = PAGE_META[currentPage];
@@ -122,11 +125,13 @@ export default function App({ url = '/' }: { url?: string }) {
       {/* Legal & Compliance Modal */}
       {legalModal && (
         <div
-          className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4"
+          ref={legalRef}
+          tabIndex={-1}
+          className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4 outline-none"
           role="dialog"
           aria-modal="true"
           aria-labelledby="legal-modal-title"
-          onClick={() => setLegalModal(null)}
+          onClick={closeLegal}
         >
           <div
             className="bg-white border border-slate-200 rounded-xl max-w-xl w-full p-6 sm:p-8 space-y-5 shadow-2xl max-h-[85vh] overflow-y-auto"
@@ -140,9 +145,9 @@ export default function App({ url = '/' }: { url?: string }) {
               </h2>
               <button
                 type="button"
-                onClick={() => setLegalModal(null)}
+                onClick={closeLegal}
                 aria-label="Close legal dialog"
-                className="p-2 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 cursor-pointer"
+                className="p-3 -m-1 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -178,7 +183,7 @@ export default function App({ url = '/' }: { url?: string }) {
             <div className="pt-2 flex justify-end">
               <button
                 type="button"
-                onClick={() => setLegalModal(null)}
+                onClick={closeLegal}
                 className="px-5 py-2.5 min-h-[40px] bg-[#0B3B78] hover:bg-[#082B5C] text-white text-sm font-semibold rounded-lg transition-colors cursor-pointer"
               >
                 Close

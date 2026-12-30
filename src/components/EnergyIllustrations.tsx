@@ -202,3 +202,43 @@ export const HybridArchitectureDiagramSVG: React.FC<{ className?: string }> = ({
     <text x="508" y="142" fill="#FCD34D" fontSize="11" fontFamily="monospace">Captive &amp; IPP Load</text>
   </svg>
 );
+
+/** The same diagram stacked for narrow spaces, where the wide one's text is too small to read. */
+export const HybridArchitectureCompactSVG: React.FC<{ className?: string }> = ({ className = '' }) => (
+  <svg
+    viewBox="0 0 340 300"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    className={className}
+    role="img"
+    aria-label="Hybrid Renewable Energy Architecture Diagram: Solar PV, Wind, BESS, and Grid Synchronization"
+  >
+    <rect width="340" height="300" rx="12" fill="#0F172A" />
+
+    {/* Connection Paths */}
+    <path d="M87 72V95H160V118" stroke="#38BDF8" strokeWidth="2" strokeDasharray="4 4" />
+    <path d="M253 72V95H180V118" stroke="#22C55E" strokeWidth="2" strokeDasharray="4 4" />
+    <path d="M130 182V205H87V228" stroke="#10B981" strokeWidth="2" />
+    <path d="M210 182V205H253V228" stroke="#F59E0B" strokeWidth="2.5" />
+
+    <rect x="12" y="12" width="150" height="60" rx="8" fill="#1E293B" stroke="#334155" />
+    <text x="24" y="38" fill="#F8FAFC" fontSize="14" fontWeight="700" fontFamily="sans-serif">Solar PV Array</text>
+    <text x="24" y="57" fill="#94A3B8" fontSize="12" fontFamily="monospace">1500V DC · TOPCon</text>
+
+    <rect x="178" y="12" width="150" height="60" rx="8" fill="#1E293B" stroke="#334155" />
+    <text x="190" y="38" fill="#F8FAFC" fontSize="14" fontWeight="700" fontFamily="sans-serif">Wind Turbines</text>
+    <text x="190" y="57" fill="#94A3B8" fontSize="12" fontFamily="monospace">Nocturnal + Peak</text>
+
+    <rect x="85" y="118" width="170" height="64" rx="8" fill="#0B3B78" stroke="#38BDF8" strokeWidth="1.5" />
+    <text x="170" y="146" textAnchor="middle" fill="#FFFFFF" fontSize="14" fontWeight="700" fontFamily="sans-serif">Hybrid PPC</text>
+    <text x="170" y="165" textAnchor="middle" fill="#BAE6FD" fontSize="12" fontFamily="monospace">EMS + SCADA</text>
+
+    <rect x="12" y="228" width="150" height="60" rx="8" fill="#064E3B" stroke="#10B981" />
+    <text x="24" y="254" fill="#ECFDF5" fontSize="14" fontWeight="700" fontFamily="sans-serif">BESS Storage</text>
+    <text x="24" y="273" fill="#A7F3D0" fontSize="12" fontFamily="monospace">LFP batteries</text>
+
+    <rect x="178" y="228" width="150" height="60" rx="8" fill="#1E293B" stroke="#F59E0B" strokeWidth="1.5" />
+    <text x="190" y="254" fill="#FEF3C7" fontSize="14" fontWeight="700" fontFamily="sans-serif">33kV / 66kV Grid</text>
+    <text x="190" y="273" fill="#FCD34D" fontSize="12" fontFamily="monospace">Captive &amp; IPP Load</text>
+  </svg>
+);

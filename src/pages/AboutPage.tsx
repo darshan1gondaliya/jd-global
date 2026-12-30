@@ -57,8 +57,8 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, onRequestQuote
           </div>
 
           <div className="lg:col-span-4 flex lg:justify-end">
-            <div className="bg-slate-50 border border-slate-200 rounded-xl p-6 flex items-center gap-4 w-full sm:w-auto">
-              <img loading="lazy" src={PHOTOS.logo} srcSet={webpSrcSet(PHOTOS.logo)} sizes="144px" alt={LOGO_ALT} width={1024} height={682} className="h-24 w-auto shrink-0 object-contain" />
+            <div className="bg-slate-50 border border-slate-200 rounded-xl p-6 flex items-center lg:flex-col lg:items-start xl:flex-row xl:items-center gap-4 w-full sm:w-auto">
+              <img loading="lazy" src={PHOTOS.logo} srcSet={webpSrcSet(PHOTOS.logo)} sizes="144px" alt={LOGO_ALT} width={1024} height={682} className="h-16 sm:h-24 w-auto shrink-0 object-contain" />
               <div>
                 <p className="text-sm font-bold text-slate-900">{COMPANY_INFO.tagline}</p>
                 <p className="text-xs text-slate-600 mt-0.5">{COMPANY_INFO.subTagline}</p>
@@ -165,7 +165,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, onRequestQuote
               <button
                 type="button"
                 onClick={() => onNavigate('services')}
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B3B78] hover:text-emerald-700 cursor-pointer"
+                className="-my-3 py-3 inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B3B78] hover:text-emerald-700 cursor-pointer"
               >
                 <span>Explore Services</span>
                 <ArrowRight className="w-4 h-4" />

@@ -7,7 +7,7 @@ import {
   PROJECTS_DATA,
   SERVICES_DATA,
 } from '../data/companyData';
-import { HybridArchitectureDiagramSVG } from '../components/EnergyIllustrations';
+import { HybridArchitectureCompactSVG } from '../components/EnergyIllustrations';
 import { GreenSwoosh } from '../components/PageHero';
 import { SolarCalculator } from '../components/SolarCalculator';
 import { OmReporting } from '../components/OmReporting';
@@ -24,7 +24,7 @@ export const HomePage: React.FC<HomePageProps> = ({
   onSelectService,
   onRequestQuote,
 }) => {
-  const featuredProjects = PROJECTS_DATA;
+  const featuredProjects = PROJECTS_DATA.slice(0, 3);
 
   return (
     <div>
@@ -125,7 +125,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             <button
               type="button"
               onClick={() => onNavigate('services')}
-              className="inline-flex items-center gap-2 text-sm font-semibold text-[#0B3B78] hover:text-emerald-700 transition-colors self-start md:self-auto cursor-pointer whitespace-nowrap"
+              className="-my-3 py-3 inline-flex items-center gap-2 text-sm font-semibold text-[#0B3B78] hover:text-emerald-700 transition-colors self-start md:self-auto cursor-pointer whitespace-nowrap"
             >
               <span>View all engineering specifications</span>
               <ArrowRight className="w-4 h-4" />
@@ -166,7 +166,7 @@ export const HomePage: React.FC<HomePageProps> = ({
 
                     {idx === 4 && (
                       <div className="pt-2">
-                        <HybridArchitectureDiagramSVG className="w-full h-auto rounded-lg border border-slate-800" />
+                        <HybridArchitectureCompactSVG className="w-full max-w-md h-auto rounded-lg border border-slate-800" />
                       </div>
                     )}
                   </div>
@@ -196,7 +196,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                       <button
                         type="button"
                         onClick={() => onSelectService(service.id)}
-                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B3B78] hover:text-[#2ea21f] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                        className="-my-3 py-3 inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B3B78] hover:text-[#2ea21f] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                       >
                         <span>Specifications</span>
                         <ArrowRight className="w-4 h-4" />
@@ -332,7 +332,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigate('about')}
-                className="inline-flex items-center gap-2 text-sm font-semibold text-[#0B3B78] hover:text-emerald-700 transition-colors cursor-pointer"
+                className="-my-3 py-3 inline-flex items-center gap-2 text-sm font-semibold text-[#0B3B78] hover:text-emerald-700 transition-colors cursor-pointer"
               >
                 <span>View Corporate Credentials &amp; Statutory Registrations</span>
                 <ArrowRight className="w-4 h-4" />

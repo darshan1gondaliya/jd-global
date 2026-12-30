@@ -27,23 +27,25 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
   };
 
   return (
-    <div className="sticky top-0 z-40">
-    <div className="bg-[#0b2a6b] text-[#dbe6ff] text-xs">
+    <>
+    {/* Scrolls away on phones, where it would cover too much of the screen. From md up it is
+        one 2rem line that stays above the header, hence the header's md:top-8. */}
+    <div className="bg-[#0b2a6b] text-[#dbe6ff] text-xs md:sticky md:top-0 md:z-40">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
         <span>{COMPANY_INFO.addressBar}</span>
-        <span className="inline-flex flex-wrap items-center gap-x-3 gap-y-1">
-          <a href={phoneHref(COMPANY_INFO.phones[0])} className="hover:text-white underline-offset-2 hover:underline">
+        <span className="inline-flex flex-wrap items-center gap-x-3 gap-y-4 md:gap-y-1">
+          <a href={phoneHref(COMPANY_INFO.phones[0])} className="-my-2 py-2 hover:text-white underline-offset-2 hover:underline">
             {COMPANY_INFO.phones[0]}
           </a>
           <span aria-hidden="true">|</span>
-          <a href={`mailto:${COMPANY_INFO.emails.general}`} className="hover:text-white underline-offset-2 hover:underline">
+          <a href={`mailto:${COMPANY_INFO.emails.general}`} className="-my-2 py-2 hover:text-white underline-offset-2 hover:underline">
             {COMPANY_INFO.emails.general}
           </a>
           <a
             href={whatsappHref()}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 font-semibold text-[#7ac943] hover:text-white"
+            className="-my-2 py-2 inline-flex items-center gap-1 font-semibold text-[#7ac943] hover:text-white"
           >
             <WhatsAppIcon className="w-3.5 h-3.5" />
             WhatsApp
@@ -51,7 +53,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
         </span>
       </div>
     </div>
-    <header className="bg-white shadow-[0_2px_14px_#0b2a6b18] border-b-[3px] border-[#2ea21f]">
+    <header className="sticky top-0 md:top-8 z-40 bg-white shadow-[0_2px_14px_#0b2a6b18] border-b-[3px] border-[#2ea21f]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center justify-between gap-6">
         <a
           href="/"
@@ -167,6 +169,6 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
         </div>
       )}
     </header>
-    </div>
+    </>
   );
 };
