@@ -73,16 +73,11 @@ const llms = `# JD Global Green Energy Private Limited
 - [Robots](${siteUrl}/robots.txt)
 `;
 
-const publicDir = path.join(root, "public");
-fs.mkdirSync(publicDir, { recursive: true });
-fs.writeFileSync(path.join(publicDir, "sitemap.xml"), sitemap, "utf8");
-fs.writeFileSync(path.join(publicDir, "robots.txt"), robots, "utf8");
-fs.writeFileSync(path.join(publicDir, "llms.txt"), llms, "utf8");
-
-if (fs.existsSync(outDir)) {
-  fs.writeFileSync(path.join(outDir, "sitemap.xml"), sitemap, "utf8");
-  fs.writeFileSync(path.join(outDir, "robots.txt"), robots, "utf8");
-  fs.writeFileSync(path.join(outDir, "llms.txt"), llms, "utf8");
-}
+// Write to dist only. The host builds inside its git checkout, so rewriting the tracked copies in
+// public/ makes its next "git pull" fail and the old site gets published again.
+fs.mkdirSync(outDir, { recursive: true });
+fs.writeFileSync(path.join(outDir, "sitemap.xml"), sitemap, "utf8");
+fs.writeFileSync(path.join(outDir, "robots.txt"), robots, "utf8");
+fs.writeFileSync(path.join(outDir, "llms.txt"), llms, "utf8");
 
 console.log(`Generated sitemap.xml, robots.txt, and llms.txt for ${siteUrl}`);
