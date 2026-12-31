@@ -103,3 +103,41 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Client logo row: two identical lists side by side, moved by one list's width, then repeated. */
+.client-strip {
+  overflow: hidden;
+  /* Skipped until it is nearly on screen, so its images do not compete with the hero photo. */
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 72px;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 2rem, #000 calc(100% - 2rem), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 2rem, #000 calc(100% - 2rem), transparent);
+}
+@media (min-width: 40rem) {
+  .client-strip {
+    contain-intrinsic-block-size: auto 80px;
+  }
+}
+.client-strip > div {
+  animation: client-strip 55s linear infinite;
+}
+.client-strip:hover > div,
+.client-strip[data-paused='true'] > div {
+  animation-play-state: paused;
+}
+@keyframes client-strip {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .client-strip {
+    overflow-x: auto;
+  }
+  .client-strip > div {
+    animation: none;
+  }
+  .client-strip ul[aria-hidden] {
+    display: none;
+  }
+}

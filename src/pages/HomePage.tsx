@@ -7,6 +7,7 @@ import {
   PROJECTS_DATA,
   SERVICES_DATA,
 } from '../data/companyData';
+import { ClientStrip } from '../components/ClientLogos';
 import { HybridArchitectureCompactSVG } from '../components/EnergyIllustrations';
 import { GreenSwoosh } from '../components/PageHero';
 import { SolarCalculator } from '../components/SolarCalculator';
@@ -110,6 +111,14 @@ export const HomePage: React.FC<HomePageProps> = ({
           </div>
         </div>
       </section>
+
+      <ClientStrip
+        onViewAll={() => {
+          onNavigate('projects');
+          // Once that page is shown, continue down to the logos.
+          requestAnimationFrame(() => document.getElementById('clients')?.scrollIntoView());
+        }}
+      />
 
       <section className="py-16 lg:py-24 bg-[#eef8e6]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

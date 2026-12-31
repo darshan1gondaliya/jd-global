@@ -1,6 +1,7 @@
 import React, { useCallback, useMemo, useState } from 'react';
 import { ArrowRight, X } from 'lucide-react';
 import { ProjectCase, PROJECTS_DATA } from '../data/companyData';
+import { ClientGrid } from '../components/ClientLogos';
 import { PageHero } from '../components/PageHero';
 import { useDialog } from '../components/useDialog';
 import { PHOTOS, PROJECT_PHOTOS, webpSrcSet } from '../photos';
@@ -139,6 +140,8 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onRequestQuote }) =>
           </div>
         </div>
       </section>
+
+      <ClientGrid onRequestQuote={() => onRequestQuote()} />
 
       {/* Technical Specification Modal */}
       {selectedProject && (
